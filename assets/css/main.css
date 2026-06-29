@@ -532,6 +532,10 @@ a, a:visited {
 	.selected-works-item-heading {
 		flex-direction: column;
 	}
+	
+	.footer {
+		margin-bottom:40px;
+}
 }
 
 @media (prefers-color-scheme: dark) {
