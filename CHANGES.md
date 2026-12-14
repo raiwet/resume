@@ -1,6 +1,10 @@
 # Cleanup notes: raiwet.ca/resume
 
 ## December 13, 2026 update
+- The Download button now downloads a ready-made PDF in the day's colours
+  instead of opening the print window. GitHub makes all 12 automatically on
+  every push (.github/workflows/deploy.yaml). PDFs use the Inter font.
+  One-time setup: Settings → Pages → Source: GitHub Actions.
 - Page 2 (skills, certificates, etc.) and Selected Works now come from
   `assets/js/resume.js` (`sections` and `selectedWorks`), like the jobs.
   Same content, checked item by item.

@@ -96,24 +96,45 @@ within that company. Hovering over a job title in the list highlights that
 role's boxes on the timeline (the other boxes fade slightly). Clicking a box jumps to its job title, just below the
 pinned company name. Phones and the PDF show it all normally.
 
-## Making the PDF
+## The PDF (made for you)
 
-Open raiwet.ca/resume, then either click **Download** (bottom right, appears
-after scrolling) or press Cmd+P / Ctrl+P. Choose **Save as PDF**.
+The **Download** button gives a ready-made PDF in the day's colour scheme.
+You don't make it: every time you push a change, GitHub opens the resume in
+a headless Chrome, saves one PDF per scheme (12, about 60 KB each) and
+publishes them with the site. It takes about 2 minutes after you push; watch
+it under the repo's **Actions** tab. Whatever the scheme, it downloads as
+"Michael Raiwet Resume.pdf".
+
+- **One-time setup:** repo **Settings → Pages → Source: GitHub Actions**
+  (same as dischorus). Until then the site keeps publishing the old way and
+  the Download button won't find the PDFs.
+- **Changed the colour schemes on the main site?** Upload the main site
+  first, then in this repo go to **Actions → Deploy resume and PDFs → Run
+  workflow**, so the PDFs pick up the new colours.
+- **PDF too long?** If any PDF comes out at more than 2 pages it's still
+  published, but the run shows a yellow warning and GitHub emails you. Trim
+  a little text (see below).
+- **If a run fails,** GitHub emails you and the site keeps the last good
+  version, PDFs included.
+- The PDFs use the free Inter font (in `assets/fonts`) so they're identical
+  every time. The web page itself keeps the device's own font.
+- The files: `.github/workflows/deploy.yaml` (the steps) and
+  `.github/scripts/make-pdfs.mjs` (saves the PDFs). You shouldn't need to
+  touch either.
+- Your older dated PDFs in `assets/pdf/resume/` stay as your history;
+  `michael-raiwet-resume.pdf` there is no longer used and can be deleted.
+
+What's on the PDF:
 
 - It's laid out for **Letter** paper and prints on white in the light version
-  of the day's colour scheme. To get a particular scheme, open
-  raiwet.ca/resume/?scheme=violet (or any scheme name) before saving.
+  of the scheme.
 - The timeline shows the most recent 12 years and leaves out the Service row.
 - Old jobs marked `print: false`, Instagram, the Selected Works and the
   Download button are left out. LinkedIn and GitHub print as their addresses.
-- Chrome, Edge and Firefox leave off their date/URL header and page-number
-  footer automatically. In Safari, untick **Print headers and footers** if it
-  is on (it's off by default).
-- **Best PDF:** save it from Edge or Chrome on a computer. iPhone/iPad Safari
-  always adds its own header and footer (title, address, date, page numbers)
-  and can't be told not to, so the resume uses slightly smaller margins and
-  text there to stay on 2 pages, but it won't look quite as clean.
+- Edge, Chrome and Firefox leave off their date/URL header and page-number
+  footer automatically.
+- Anyone can still press Ctrl+P on the page to print it themselves; that
+  still works, but the Download button is the reliable copy.
 - Phone and street address aren't on the page. For applications, add them in
   your email or cover letter.
 

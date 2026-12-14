@@ -1,0 +1,76 @@
+# Publishes the resume to raiwet.ca/resume and makes the Download PDFs:
+# one per colour scheme, so the Download button gives that day's colours.
+# Runs every time something is pushed to the main branch (including edits
+# made on github.com), or from the "Run workflow" button in the Actions tab
+# (use that after changing the colour schemes on the main site).
+# You should never need to touch this.
+name: Deploy resume and PDFs
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      PLAYWRIGHT_VERSION: 1.63.0   # pinned on purpose: upgrades happen only when you change this
+    steps:
+      - name: Get the main site (for the shared colours)
+        uses: actions/checkout@v7
+        with:
+          repository: raiwet/raiwet.github.io
+          path: site
+
+      - name: Get the resume
+        uses: actions/checkout@v7
+        with:
+          path: site/resume
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v6
+
+      - name: Install the PDF maker (headless Chrome)
+        run: |
+          mkdir -p "${RUNNER_TEMP}/pdf"
+          cp site/resume/.github/scripts/make-pdfs.mjs "${RUNNER_TEMP}/pdf/"
+          cd "${RUNNER_TEMP}/pdf"
+          npm init -y > /dev/null
+          npm install --no-audit --no-fund "playwright@${PLAYWRIGHT_VERSION}"
+          npx playwright install --with-deps chromium
+
+      - name: Make the PDFs
+        run: |
+          python3 -m http.server 8000 --directory site > /dev/null 2>&1 &
+          sleep 2
+          node "${RUNNER_TEMP}/pdf/make-pdfs.mjs" site http://localhost:8000
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: ./site/resume
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v5
