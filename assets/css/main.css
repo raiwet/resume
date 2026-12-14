@@ -28,6 +28,8 @@ html {
 	--icon-space: 25px;
 	--resume-grey: var(--accent-color-grey);
 	overscroll-behavior-x: none;
+	-webkit-text-size-adjust: 100%;  /* stop iPhones enlarging text on their own */
+	text-size-adjust: 100%;
 }
 
 body {
@@ -703,6 +705,25 @@ button.footer {
 		.container {
 			padding: 0.45in 0.5in 0.4in;
 			box-decoration-break: clone;
+		}
+	}
+
+	/* iPhone and iPad Safari add their own header and footer (page title,
+	   address, date, page numbers) that can't be turned off, which leaves less
+	   room and pushed the resume onto a 3rd page. Only there: smaller page
+	   margins and very slightly smaller text. (-webkit-touch-callout is only
+	   understood by Safari on iPhone/iPad, so other browsers ignore this.) */
+	@supports (-webkit-touch-callout: none) {
+		@page {
+			margin: 0.3in 0.45in;
+		}
+
+		.container {
+			padding: 0 !important;
+		}
+
+		body {
+			font-size: 8.1pt !important;
 		}
 	}
 

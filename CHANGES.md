@@ -14,6 +14,8 @@
   its title. No more alternate colours for roles on screen; the PDF still
   alternates them so roles at the same employer can be told apart.
 - PDF: bullets and dots are in the day's colour, like the icons.
+- Printing from iPhone/iPad Safari: smaller margins and very slightly smaller
+  text there only, to make room for Safari's own header and footer.
 - Still prints on 2 pages (also tested with wider fallback fonts).
 
 

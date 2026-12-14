@@ -110,6 +110,10 @@ after scrolling) or press Cmd+P / Ctrl+P. Choose **Save as PDF**.
 - Chrome, Edge and Firefox leave off their date/URL header and page-number
   footer automatically. In Safari, untick **Print headers and footers** if it
   is on (it's off by default).
+- **Best PDF:** save it from Edge or Chrome on a computer. iPhone/iPad Safari
+  always adds its own header and footer (title, address, date, page numbers)
+  and can't be told not to, so the resume uses slightly smaller margins and
+  text there to stay on 2 pages, but it won't look quite as clean.
 - Phone and street address aren't on the page. For applications, add them in
   your email or cover letter.
 
