@@ -661,11 +661,14 @@ const selectedWorks = [
 	const setStickyHeight = () => {
 		const root = document.documentElement.style;
 		const company = document.querySelector('#job-history .company-row');
-		root.setProperty('--sticky-h', timeline && getComputedStyle(timeline).position === 'sticky' ? timeline.offsetHeight + 'px' : '0px');
+		root.setProperty('--sticky-h', timeline && getComputedStyle(timeline).position === 'sticky' ? timeline.getBoundingClientRect().height + 'px' : '0px');
 		root.setProperty('--company-h', company && getComputedStyle(company).position === 'sticky' ? company.offsetHeight + 'px' : '0px');
 	};
 	setStickyHeight();
 	window.addEventListener('resize', setStickyHeight);
+	// Re-measure if the timeline's height changes later (fonts, zoom, scrollbar)
+	if (timeline && window.ResizeObserver) new ResizeObserver(setStickyHeight).observe(timeline);
+	if (document.fonts) document.fonts.ready.then(setStickyHeight);
 	// A thin line under the company name while it's pinned under the timeline
 	const companies = [...document.querySelectorAll('#job-history .job-item > .company-row')];
 	const markStuck = () => {
@@ -687,7 +690,22 @@ const selectedWorks = [
 	const highlightRole = role => {
 		grid.classList.toggle('timeline-focus', !!role);
 		grid.querySelectorAll('.hl').forEach(el => el.classList.remove('hl'));
-		if (role) grid.querySelectorAll(`[data-role="${CSS.escape(role)}"]`).forEach(el => el.classList.add('hl'));
+		if (!role) return;
+		const boxes = [...grid.querySelectorAll(`[data-role="${CSS.escape(role)}"]`)];
+		boxes.forEach(el => el.classList.add('hl'));
+		// If any of the role's boxes are scrolled out of view sideways, slide
+		// the timeline so they're all visible (centred if they fit)
+		const scroller = grid.closest('.div-table-container');
+		if (!scroller || !boxes.length || scroller.scrollWidth <= scroller.clientWidth) return;
+		const view = scroller.getBoundingClientRect();
+		const left = Math.min(...boxes.map(el => el.getBoundingClientRect().left));
+		const right = Math.max(...boxes.map(el => el.getBoundingClientRect().right));
+		const label = grid.querySelector('.row-cell');  // the pinned industry labels on the left
+		const viewLeft = view.left + (label && getComputedStyle(label).position === 'sticky' ? label.getBoundingClientRect().width : 0);
+		if (left >= viewLeft && right <= view.right) return;
+		const middle = (left + right) / 2 - (viewLeft + view.right) / 2;
+		const shift = right - left > view.right - viewLeft ? right - view.right : middle;  // too wide to fit: show the newest end
+		scroller.scrollBy({ left: shift, behavior: 'smooth' });
 	};
 	if (history) {
 		history.addEventListener('mouseover', e => {
