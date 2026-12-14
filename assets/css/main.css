@@ -301,10 +301,10 @@ sup {
 	transition: opacity 0.2s;
 }
 
-/* Hovering a job title (or a box) fades every other job's boxes so that
-   role's boxes stand out (assets/js/resume.js) */
+/* Hovering a job title in the list gently fades every other job's boxes so
+   that role's boxes stand out (assets/js/resume.js) */
 .timeline-focus .table-job:not(.hl) {
-	opacity: 0.25;
+	opacity: 0.6;
 }
 
 /* Scroll bar: thin and rounded with no arrows (like iOS), sitting on the
@@ -350,12 +350,6 @@ sup {
 		z-index: 5;
 		padding-top: 0.75rem;
 		background: var(--bg);
-		border-bottom: 1px solid transparent;
-		transition: border-color 0.3s;
-	}
-
-	.employment .timeline.stuck {
-		border-bottom-color: var(--resume-grey);
 	}
 
 	/* The company name stays pinned under the timeline while you're within
@@ -365,6 +359,13 @@ sup {
 		top: var(--sticky-h, 0px);
 		z-index: 4;
 		background: var(--bg);
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.3s;
+	}
+
+	/* A thin line under the company name while it's pinned */
+	#job-history .job-item > .company-row.stuck {
+		border-bottom-color: var(--resume-grey);
 	}
 }
 

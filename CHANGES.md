@@ -10,7 +10,7 @@
 - Job titles sit on their own line above the description.
 - Employment History heading and timeline stay pinned while scrolling through
   the jobs (on computer screens), with the company name pinned under them.
-  Hovering a job title highlights its timeline boxes; clicking a box jumps to
+  Hovering a job title in the list highlights its timeline boxes; clicking a box jumps to
   its title. No more alternate colours for roles on screen; the PDF still
   alternates them so roles at the same employer can be told apart.
 - PDF: bullets and dots are in the day's colour, like the icons.

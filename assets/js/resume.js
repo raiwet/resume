@@ -666,28 +666,36 @@ const selectedWorks = [
 	};
 	setStickyHeight();
 	window.addEventListener('resize', setStickyHeight);
-	// A thin line under the pinned timeline while jobs scroll beneath it
-	if (timeline) {
-		const markStuck = () => timeline.classList.toggle('stuck',
-			getComputedStyle(timeline).position === 'sticky' && timeline.getBoundingClientRect().top <= 0
-			&& timeline.parentElement.getBoundingClientRect().bottom > timeline.offsetHeight + 1);
-		window.addEventListener('scroll', markStuck, { passive: true });
-		markStuck();
-	}
+	// A thin line under the company name while it's pinned under the timeline
+	const companies = [...document.querySelectorAll('#job-history .job-item > .company-row')];
+	const markStuck = () => {
+		const top = timeline ? timeline.getBoundingClientRect().bottom : 0;
+		for (const row of companies) {
+			const pinned = getComputedStyle(row).position === 'sticky'
+				&& row.getBoundingClientRect().top <= top + 1
+				&& row.parentElement.getBoundingClientRect().bottom > row.getBoundingClientRect().bottom + 1;
+			row.classList.toggle('stuck', pinned);
+		}
+	};
+	window.addEventListener('scroll', markStuck, { passive: true });
+	window.addEventListener('resize', markStuck);
+	markStuck();
 
-	// Hovering a job title (or one of its boxes) highlights that role's boxes
-	// on the timeline by fading the others. Each title and box carries a
+	// Hovering a job title in the list gently fades the other jobs' boxes on
+	// the timeline so that role's boxes stand out. Each title and box carries a
 	// data-role like "axiom-group-2" (job id + role number), set above.
 	const highlightRole = role => {
 		grid.classList.toggle('timeline-focus', !!role);
 		grid.querySelectorAll('.hl').forEach(el => el.classList.remove('hl'));
 		if (role) grid.querySelectorAll(`[data-role="${CSS.escape(role)}"]`).forEach(el => el.classList.add('hl'));
 	};
-	const roleOf = e => e.target.closest && e.target.closest('[data-role]');
-	for (const area of [grid, history].filter(Boolean)) {
-		area.addEventListener('mouseover', e => { const el = roleOf(e); if (el) highlightRole(el.dataset.role); });
-		area.addEventListener('mouseout', e => { if (roleOf(e)) highlightRole(null); });
-		area.addEventListener('focusin', e => { const el = roleOf(e); if (el) highlightRole(el.dataset.role); });
-		area.addEventListener('focusout', () => highlightRole(null));
+	if (history) {
+		history.addEventListener('mouseover', e => {
+			const title = e.target.closest('.job-title-column[data-role]');
+			if (title) highlightRole(title.dataset.role);
+		});
+		history.addEventListener('mouseout', e => {
+			if (e.target.closest('.job-title-column[data-role]')) highlightRole(null);
+		});
 	}
 })();

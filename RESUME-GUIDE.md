@@ -91,9 +91,9 @@ Selected Works only appears on the website, never on the PDF.
 
 On a computer screen (at least 701 px wide and 760 px tall), the heading and
 timeline stay pinned to the top while you scroll through the jobs, and each
-company name stays pinned just under it while you're within that company.
-Hovering over a job title highlights that role's boxes on the timeline (the
-other boxes fade). Clicking a box jumps to its job title, just below the
+company name stays pinned just under it (with a thin line below) while you're
+within that company. Hovering over a job title in the list highlights that
+role's boxes on the timeline (the other boxes fade slightly). Clicking a box jumps to its job title, just below the
 pinned company name. Phones and the PDF show it all normally.
 
 ## Making the PDF
