@@ -1,16 +1,8 @@
-const toTop = document.querySelector(".footer");
+// Show the floating Download button once the page has scrolled a little.
+const downloadButton = document.querySelector('.footer');
 
-window.addEventListener("scroll", () => {
-	if (window.pageYOffset > 400) {
-		toTop.classList.add("active");
-	} else {
-		toTop.classList.remove("active");
-	}
-});
-
-// Google tag (gtag.js)
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-
-gtag('config', 'G-LV7R019EMV');
+if (downloadButton) {
+	const update = () => downloadButton.classList.toggle('active', window.scrollY > 400);
+	window.addEventListener('scroll', update, { passive: true });
+	update();
+}

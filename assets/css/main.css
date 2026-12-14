@@ -1,84 +1,158 @@
-/* 
-Preamble ...
-*/
- 
-/* Root */
+/* ─────────────────────────────────────────────
+   raiwet.ca/resume
+   Colours come from raiwet.ca's shared /assets/css/schemes.css
+   (one scheme per day). This file only uses its variables:
+     --accent-color, --accent-color-shade (a darker / lighter shade of the
+     accent, for a second role), --accent-color-grey, --bg, --text
+   --resume-grey (below) is this page's line and label colour.
+
+   Contents
+     1. Base
+     2. Layout
+     3. Header and contact details
+     4. Section headings with icons
+     5. Employment History timeline
+     6. Job history
+     7. Lists
+     8. Selected Works
+     9. Download button
+    10. Narrow screens
+    11. Dark mode
+    12. Printing
+   ───────────────────────────────────────────── */
+
+
+/* ── 1. Base ─────────────────────────────────── */
+
 html {
 	--icon-space: 25px;
-	--accent-color: rgba(86, 42, 217, 1);
-	--accent-color-alt: rgba(0, 74, 255, 1);
-	--accent-color-grey: rgba(192, 190, 197, 1);
+	--resume-grey: var(--accent-color-grey);
 	overscroll-behavior-x: none;
 }
 
 body {
 	margin: 0;
 	font-family: -apple-system, BlinkMacSystemFont, avenir next, avenir, segoe ui, helvetica neue, helvetica, Cantarell, Ubuntu, roboto, noto, arial, sans-serif;
-	overscroll-behavior-x: none;
+	font-size: 0.9rem;
 	line-height: 1.4rem;
-	font-size:0.9rem;
+	background: var(--bg);
+}
+
+a, a:visited {
+	color: inherit;
+	text-decoration: none;
+}
+
+/* Icons: inline SVGs from Font Awesome (see ICONS.md). They take the
+   size of the surrounding text (font-size) and its colour. */
+.fa {
+	display: inline-block;
+	width: auto;
+	height: 1em;
+	overflow: visible;
+	vertical-align: -0.125em;
+	fill: currentColor;
 }
 
 em {
-	padding-left:0.2rem;
+	padding-left: 0.2rem;
+}
+
+/* Shown only on screen / only on paper */
+.print-only {
+	display: none;
 }
 
 sup {
-  vertical-align: top;
-  position: relative;
-  top: -0.25rem;
-  font-size: 0.5rem;
+	position: relative;
+	top: -0.25rem;
+	vertical-align: top;
+	font-size: 0.5rem;
 }
-/* Structure */
+
+
+/* ── 2. Layout ───────────────────────────────── */
+
 .container {
-	margin: 40px auto;
 	width: 90%;
 	max-width: 1050px;
+	margin: 40px auto;
 }
 
-.content {
-	
+.section {
+	margin-bottom: 25px;
 }
 
-/** Header **/
-.header {
-	width: 100%;
-	display:flex;
+/* Two columns under the job history */
+.column-section {
+	display: flex;
 	justify-content: space-between;
+}
+
+.left-column {
+	display: flex;
+	flex-direction: column;
+	width: 55%;
+}
+
+.right-column {
+	display: flex;
+	flex-direction: column;
+	width: 35%;
+}
+
+.left-column-item {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.column-item-content {
+	display: flex;
+	margin-bottom: 25px;
+}
+
+
+/* ── 3. Header and contact details ───────────── */
+
+.header {
+	display: flex;
+	justify-content: space-between;
+	width: 100%;
 	user-select: none;
 	-webkit-user-select: none;
 	cursor: default;
-	
-}
-
-.logo-column {
-	display:flex;
 }
 
 .logo {
-	width: 30%;
 	display: flex;
 	justify-content: center;
+	width: 30%;
 }
 
-.logo img {
-	width:200px;
-	display:block;
-	padding-bottom:20px;
+.logo-column {
+	display: flex;
+}
+
+.logo svg {
+	display: block;
+	width: 200px;
+	padding-bottom: 20px;
 }
 
 .logo h1 {
+	margin: 0;
 	font-size: 1.8rem;
 	font-weight: 500;
 	text-align: center;
-	margin:0;
 }
 
 .contact-section {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0 5rem;
 	width: 60%;
 	max-width: 800px;
-	display: flex;
-	justify-content: space-between;
 }
 
 .contact-column {
@@ -92,47 +166,88 @@ sup {
 	flex-direction: column;
 }
 
-/** Employment History **/
+
+/* ── 4. Section headings with icons ──────────── */
+
+.icon-heading {
+	display: flex;
+}
+
+.icon {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: var(--icon-space);
+	padding: 10px;
+	color: var(--accent-color);
+}
+
+.icon-heading-heading {
+	display: flex;
+	align-items: center;
+	width: calc(100% - var(--icon-space));
+	padding: 10px;
+}
+
+.header .icon {
+	font-size: 1.25rem;
+}
+
+.header .icon-heading-heading {
+	font-size: 0.9rem;
+}
+
+.content .icon-heading {
+	height: 60px;
+}
+
+.content .icon {
+	font-size: 1.6rem;
+}
+
+.content .icon-heading-heading {
+	font-size: 1.3rem;
+}
+
+
+/* ── 5. Employment History timeline ──────────── */
+/* The boxes are built by assets/js/resume.js. */
+
 .timeline-table {
 	display: flex;
 	justify-content: space-between;
 	user-select: none;
 	-webkit-user-select: none;
-	cursor: default; 
-}
-
-.company-row {
-	user-select: none;
-	-webkit-user-select: none;
 	cursor: default;
 }
 
+/* Industry names down the left side */
 .timeline-headings {
-	display:flex;
+	display: flex;
 	flex-direction: column;
-	padding-bottom:12px;
-	width:102px;
+	width: 102px;
+	padding-bottom: 12px;
 }
 
 .timeline-headings-item {
 	display: flex;
-	padding-left: 0.8rem;
-	vertical-align: middle;
-	font-size:  0.5rem;
-	text-transform: uppercase;
-	border-bottom: 1px solid var(--accent-color-grey);
-	border-right: 1px solid var(--accent-color-grey);
-	height: 2.0rem;
 	align-items: center;
+	height: 2rem;
+	padding-left: 0.8rem;
+	border-bottom: 1px solid var(--resume-grey);
+	border-right: 1px solid var(--resume-grey);
+	font-size: 0.5rem;
+	text-transform: uppercase;
 }
 
+/* Scrolling grid of years. Right-to-left so it opens on the latest year. */
 .div-table-container {
-	display:flex;
-	font-size:0.5rem;
-	overflow: auto;
-	white-space: nowrap;
-	direction: rtl;
+	display: flex;
 	width: calc(100% - 102px);
+	overflow: auto;
+	direction: rtl;
+	white-space: nowrap;
+	font-size: 0.5rem;
 }
 
 .div-table-2 {
@@ -143,18 +258,19 @@ sup {
 .div-table-year-group {
 	display: flex;
 	flex-direction: column;
+	width: 6rem;
 }
 
 .div-table-row {
 	display: flex;
-	border-bottom: 1px solid var(--accent-color-grey);
-	height: 2.0rem;
+	height: 2rem;
+	border-bottom: 1px solid var(--resume-grey);
 }
 
 .row-year {
-	border-right: 1px solid var(--accent-color-grey);
 	align-items: flex-end;
-	padding-left:0.4rem;
+	padding-left: 0.4rem;
+	border-right: 1px solid var(--resume-grey);
 }
 
 .row-cell {
@@ -162,196 +278,14 @@ sup {
 	color: rgba(255, 255, 255, 0.4);
 }
 
-.div-table-year-group {
-	width: 6rem;
-	
-}
-
+/* One box per quarter */
 .row-cell div, .row-cell a {
 	display: flex;
 	justify-content: center;
 	align-items: center;
-	border-right: 1px solid var(--accent-color-grey);
 	width: 25%;
+	border-right: 1px solid var(--resume-grey);
 	cursor: default;
-}
-
-/*** Timeline Table ***/
-
-
-/** Employment + Education History **/
-
-
-/** Column Section **/
-.column-section {
-	display: flex;
-	justify-content: space-between;
-}
-
-.left-column {
-	width: 55%;
-	display: flex;
-	flex-direction: column;
-}
-
-.left-column-item {
-	width: 100%;
-	display: flex;
-	flex-direction: column;
-}
-
-.column-item-content {
-	display:flex;
-	margin-bottom:25px;
-}
-
-.right-column {
-	width: 35%;
-	display: flex;
-	flex-direction: column;
-
-}
-
-/* Components */
-.section {
-	margin-bottom: 25px;
-}
-
-.icon-heading {
-	display:flex;
-}
-
-.content .icon-heading {
-	height:60px;
-}
-
-.icon {
-	display:flex;
-	width: var(--icon-space);
-	padding: 10px;
-	color: var(--accent-color);
-	justify-content: center;
-	align-items: center;
-	
-}
-
-.header .icon {
-	font-size:1.25rem;
-	
-}
-
-.content .icon {
-	font-size: 1.6rem;
-}
-
-.icon-address {
-	align-items: start;
-	padding-top:0.67rem;
-}
-
-
-.icon-heading-heading {
-	display:flex;
-	width: calc(100% - var(--icon-space));
-	padding: 10px;
-	align-items: center;
-}
-
-.header .icon-heading-heading {
-	font-size: 0.9rem;
-}
-
-.content .icon-heading-heading {
-	font-size: 1.3rem;
-}
-
-/* Selected Works */
-.selected-works {
-	display:flex;
-	flex-direction: column;
-	width:100%;
-}
-
-.selected-works-item {
-	display:flex;
-	flex-direction: column;
-	margin-bottom: 20px;
-}
-
-.selected-works-item-heading {
-	display:flex;
-	justify-content: space-between;
-}
-
-.selected-works-item-title {
-	display:flex;
-	font-weight: bold;
-}
-
-.selected-works-item-title a  {
-
-	transition: all 0.3s ease-out;
-}
-
-.selected-works-item-title a:hover {
-	color: var(--accent-color);
-	transition: all 0.3s ease-out;
-}
-
-.download-link {
-	font-weight: bold;
-}
-
-.selected-works-item-year-published {
-	display:flex;
-}
-
-.selected-works-item-subtitle {
-	color: var(--accent-color-grey);
-}
-
-.selected-works-item-summary {
-}
-
-
-.normal-list ul {
-	list-style: '\2022';
-	padding-left: 1.62rem;
-	margin:0;
-}
-
-.normal-list li::marker {
-	color: var(--accent-color-grey);
-}
-	
-.inline-list li:after {
-	content: '\00a0\2022';
-	margin:0 0.4rem;
-	color: var(--accent-color-grey);
-}
-
-.inline-list li:last-child:after {
-	content: '';
-	margin: 0;
-}
-
-
-.normal-list li {
-	padding-bottom:0.6rem;
-	padding-left:1.82rem;
-
-}
-
-.inline-list li {
-	display: inline;
-	word-wrap: break-word;
-	padding-left:0rem;
-
-}
-
-.inline-list ul {
-	padding:0;
-	margin:0;
 }
 
 .table-job {
@@ -359,35 +293,69 @@ sup {
 }
 
 .table-job-alt {
-	background: var(--accent-color-alt);
+	background: var(--accent-color-shade);
 }
 
-a, a:visited {
-	color: inherit;
-	text-decoration: none;
+/* Scroll bar: thin and rounded with no arrows (like iOS), sitting on the
+   page background, in the theme colour. Safari, Chrome and Edge: */
+.div-table-container::-webkit-scrollbar {
+	height: 12px;
+	background: var(--bg);
 }
+
+.div-table-container::-webkit-scrollbar-track {
+	background: var(--bg);
+}
+
+.div-table-container::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--accent-color) 70%, var(--bg));
+	border: 3px solid var(--bg);
+	border-radius: 12px;
+}
+
+.div-table-container::-webkit-scrollbar-thumb:hover {
+	background: var(--accent-color);
+}
+
+.div-table-container::-webkit-scrollbar-button {
+	display: none;
+}
+
+/* Firefox: */
+@supports not selector(::-webkit-scrollbar) {
+	.div-table-container {
+		scrollbar-width: thin;
+		scrollbar-color: color-mix(in srgb, var(--accent-color) 70%, var(--bg)) var(--bg);
+	}
+}
+
+
+/* ── 6. Job history ──────────────────────────── */
 
 .history {
-	display:flex;
+	display: flex;
 	flex-direction: column;
 }
 
 .company-row {
 	display: flex;
+	padding: 0.4rem 0;
 	font-weight: bold;
-	padding:0.4rem 0;
+	user-select: none;
+	-webkit-user-select: none;
+	cursor: default;
 }
 
 .college-row {
 	display: flex;
 	flex-direction: column;
-	padding:0 0 0.4rem 0;
+	padding: 0 0 0.4rem 0;
 }
 
 .college-subrow {
-	width:100%;
-	min-width:140px;
 	display: flex;
+	width: 100%;
+	min-width: 140px;
 }
 
 .job-row {
@@ -403,7 +371,7 @@ a, a:visited {
 
 .job-description-column {
 	display: flex;
-	width:90%;
+	width: 90%;
 }
 
 .job-color {
@@ -411,60 +379,147 @@ a, a:visited {
 }
 
 .job-color-alt {
-	color: var(--accent-color-alt);
+	color: var(--accent-color-shade);
 }
 
-.hover-area:hover .job-hover-accent-color {
-	color: var(--accent-color);
-	transition: all 0.3s ease-out;
+/* Company names: the two highlighted letters match the timeline boxes */
+.hover-area {
+	display: inline;
 }
 
 .job-hover-accent-color {
 	transition: all 0.3s ease-out;
 }
 
-.hover-area {
-	display:inline;
+.hover-area:hover .job-hover-accent-color {
+	color: var(--accent-color);
 }
 
+
+/* ── 7. Lists ────────────────────────────────── */
+
+/* Bulleted lists */
+.normal-list ul {
+	margin: 0;
+	padding-left: 1.62rem;
+	list-style: '\2022';
+}
+
+.normal-list li {
+	padding-bottom: 0.6rem;
+	padding-left: 1.82rem;
+}
+
+.normal-list li::marker {
+	color: var(--resume-grey);
+}
+
+/* Inline lists: "a • b • c". Must come after .normal-list li. */
+.inline-list ul {
+	margin: 0;
+	padding: 0;
+}
+
+.inline-list li {
+	display: inline;
+	padding-left: 0;
+	word-wrap: break-word;
+}
+
+.inline-list li:after {
+	content: '\00a0\2022';
+	margin: 0 0.4rem;
+	color: var(--resume-grey);
+}
+
+.inline-list li:last-child:after {
+	content: '';
+	margin: 0;
+}
+
+
+/* ── 8. Selected Works ───────────────────────── */
+
+.selected-works {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+}
+
+.selected-works-item {
+	display: flex;
+	flex-direction: column;
+	margin-bottom: 20px;
+}
+
+.selected-works-item-heading {
+	display: flex;
+	justify-content: space-between;
+}
+
+.selected-works-item-title {
+	display: flex;
+	font-weight: bold;
+}
+
+.selected-works-item-title a {
+	transition: all 0.3s ease-out;
+}
+
+.selected-works-item-title a:hover {
+	color: var(--accent-color);
+}
+
+.selected-works-item-subtitle {
+	color: var(--resume-grey);
+}
+
+
+/* ── 9. Download button ──────────────────────── */
+/* Floats at the bottom right; appears after scrolling (assets/js/script.js). */
+
 .footer {
-	opacity:0;
-	position: -webkit-sticky; 
 	position: sticky;
 	bottom: 40px;
-	background: var(--accent-color);
-	border-radius: 50px;
+	display: block;
+	width: 170px;
+	margin: 0 20px 80px auto;
+	padding: 12px;
 	border: 1px solid var(--accent-color);
-	display:block;
-	padding:12px;
-	width:170px;
+	border-radius: 50px;
+	background: var(--accent-color);
+	box-shadow: 0px 8px 15px color-mix(in srgb, var(--accent-color) 30%, transparent);
+	opacity: 0;
+	transition: all 0.3s;
 	user-select: none;
 	-webkit-user-select: none;
-	box-shadow: 0px 8px 15px rgba(86, 42, 217, 0.3);
-	margin-left:20px;
-	margin-bottom:80px;
-	transition: all 0.3s;
 }
 
 .footer.active {
-	opacity:1;
-	transition: all 0.3s;
+	opacity: 1;
+}
+
+button.footer {
+	font: inherit;
+	text-align: left;
+	cursor: pointer;
 }
 
 .button-download {
-	display:flex;
+	display: flex;
 	justify-content: center;
 	align-items: center;
 }
 
 .button-icon {
-	display:flex;
-	width:35px;
-	font-size:2.0rem;
-	color: #ffffff;
+	display: flex;
 	justify-content: center;
 	align-items: center;
-	padding-right:10px;}
+	width: 35px;
+	padding-right: 10px;
+	font-size: 2rem;
+	color: #ffffff;
+}
 
 .button-text {
 	display: flex;
@@ -473,33 +528,32 @@ a, a:visited {
 }
 
 .button-text-download {
-	display:flex;
+	display: flex;
+	font-size: 0.9rem;
 	font-weight: bold;
 	color: #ffffff;
-	font-size:0.9rem;
-
 }
 
 .button-text-last-updated {
-	display:flex;
-	font-size:0.6rem;
+	display: flex;
+	height: 15px;
+	font-size: 0.6rem;
 	font-style: italic;
+	font-weight: 300;
+	line-height: 15px;
 	color: rgba(255, 255, 255, 0.5);
-	font-weight:300;
-	height:15px;
-	line-height: 15px;;
 }
 
+
+/* ── 10. Narrow screens ──────────────────────── */
+
 @media only screen and (max-width: 1100px) {
-	.address-column {
-		display: none;
-	}	
 	.column-section {
 		flex-direction: column;
 	}
-	
+
 	.left-column, .right-column {
-		width:100%;
+		width: 100%;
 	}
 }
 
@@ -507,70 +561,276 @@ a, a:visited {
 	.header, .job-row {
 		flex-direction: column;
 	}
-	
-	.logo, .job-title-column, .job-description-column  {
-		width:100%;
+
+	.logo, .job-title-column, .job-description-column {
+		width: 100%;
 	}
-	
+
+	.logo {
+		margin-bottom: 20px;
+	}
+
 	.contact-section {
 		justify-content: space-around;
-		width:100%;
+		width: 100%;
 	}
-	
-	.logo {
-		margin-bottom:20px;
-	}
-	
+
 	.job-title-column {
-		padding:0.4rem 0;
+		padding: 0.4rem 0;
 	}
-	
-	.address-column {
-		display: none;
-	}
-	
+
 	.selected-works-item-heading {
 		flex-direction: column;
 	}
-	
+
 	.footer {
-		margin-bottom:40px;
+		margin-bottom: 40px;
 	}
 }
 
-@media (prefers-color-scheme: dark) {
+
+/* ── 11. Dark mode (colours come from schemes.css) ── */
+
+@media screen and (prefers-color-scheme: dark) {
 	html {
-		--accent-color: rgba(72, 34, 182, 1);
-		--accent-color-grey: rgba(161, 137, 224, 0.6);
-		--accent-color-alt: rgba(0, 74, 255, 0.5);
-		
-	}
-	
-	body {
-		background: rgba(16, 8, 42, 1);
-		color: rgba(255, 255, 255, 0.8);
+		--resume-grey: color-mix(in srgb, var(--logo-2) 60%, transparent);
 	}
 
-} 
+	body {
+		color: var(--text);
+	}
+
+	/* Timeline scroll bar: full theme colour so it stands out on dark pages */
+	.div-table-container::-webkit-scrollbar-thumb {
+		background: var(--accent-color);
+	}
+
+	.div-table-container::-webkit-scrollbar-thumb:hover {
+		background: color-mix(in srgb, var(--accent-color) 75%, white);
+	}
+
+	@supports not selector(::-webkit-scrollbar) {
+		.div-table-container {
+			scrollbar-color: var(--accent-color) var(--bg);
+		}
+	}
+}
+
+
+/* ── 12. Printing / Save as PDF ──────────────── */
+/* Letter size, two pages: page 1 = timeline and recent jobs,
+   page 2 = education, skills and certificates. Jobs and timeline rows marked
+   print: false in assets/js/resume.js are left out. Prints on white in the
+   light version of today's colour scheme (see /assets/css/schemes.css). */
 
 @media print {
-	@page {margin:2rem 0;}
+	@page {
+		size: letter;
+		margin: 0.45in 0.5in 0.4in;
+	}
 
-	body {font-size: 0.8rem;}
+	html, html[data-scheme] {
+		--bg: #ffffff;
+		--text: rgba(0, 0, 0, 0.85);
+	}
 
-	.no-print {display:none;}
+	body {
+		color: var(--text);
+		font-size: 8.4pt;
+		line-height: 1.3;
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
 
-	.job-title-column {min-width: 100px;}
+	.no-print, .screen-only {
+		display: none !important;
+	}
 
+	.print-only {
+		display: inline;
+	}
 
-	.job-row, .job-item, .left-column-item {page-break-inside: avoid;}
+	.container {
+		width: 100%;
+		max-width: none;
+		margin: 0;
+	}
 
-	::-webkit-scrollbar {display: none;}
+	.section {
+		margin-bottom: 10pt;
+	}
+
+	/* Header */
+	.header {
+		flex-direction: row;
+		margin-bottom: 4pt;
+	}
+
+	.logo {
+		width: 28%;
+		margin: 0;
+	}
+
+	.logo svg {
+		width: 92pt;
+		padding-bottom: 5pt;
+	}
+
+	.logo h1 {
+		font-size: 17pt;
+		font-weight: 600;
+	}
+
+	.contact-section {
+		width: 66%;
+		gap: 0 28pt;
+	}
+
+	.contact-column {
+		justify-content: flex-start;
+	}
+
+	.header .icon {
+		font-size: 11pt;
+		padding: 4pt 6pt;
+	}
+
+	.header .icon-heading-heading {
+		font-size: 8.6pt;
+		padding: 4pt;
+	}
+
+	/* Section headings */
+	.content .icon-heading {
+		height: auto;
+		margin: 2pt 0 4pt;
+	}
+
+	.content .icon {
+		font-size: 14pt;
+		padding: 3pt 8pt 3pt 0;
+	}
+
+	.content .icon-heading-heading {
+		font-size: 12.5pt;
+		padding: 3pt 0;
+	}
+
+	/* Timeline: recent years, full width, colours kept */
+	.timeline-table {
+		margin-bottom: 8pt;
+	}
+
+	.timeline-headings {
+		width: 62pt;
+		padding-bottom: 0;
+	}
+
+	.timeline-headings-item {
+		height: 12.5pt;
+		padding-left: 4pt;
+		font-size: 5.6pt;
+	}
+
+	.div-table-container {
+		width: calc(100% - 62pt);
+		overflow: visible;
+		font-size: 5.6pt;
+	}
+
+	.div-table-2 {
+		flex: 1;
+	}
+
+	.div-table-year-group {
+		flex: 1 1 0;
+		width: auto;
+	}
+
+	.div-table-row {
+		height: 12.5pt;
+	}
+
+	/* Job history (block layout so pages can break between jobs) */
+	.history {
+		display: block;
+	}
+
+	.job-item {
+		break-inside: avoid;
+		margin-bottom: 5pt;
+	}
+
+	.company-row {
+		padding: 2pt 0;
+		font-size: 9.2pt;
+	}
+
+	.job-hover-accent-color {
+		color: var(--accent-color);
+	}
+
+	.job-title-column {
+		width: 13%;
+		min-width: 0;
+		padding-right: 6pt;
+	}
+
+	.job-description-column {
+		width: 87%;
+	}
+
+	.normal-list ul {
+		padding-left: 0.9em;
+	}
+
+	.normal-list li {
+		padding-left: 0.9em;
+		padding-bottom: 2.5pt;
+	}
+
+	.inline-list ul, .inline-list li {
+		padding: 0;
+	}
+
+	.inline-list li:after {
+		margin: 0 0.25em;
+	}
+
+	/* Page 2 */
+	/* Education moves to page 2 as a whole block rather than splitting */
+	#education-history {
+		break-inside: avoid;
+	}
+
+	.content .icon-heading {
+		break-after: avoid;
+	}
+
+	.column-section {
+		flex-direction: row;
+	}
+
+	.left-column {
+		width: 55%;
+	}
+
+	.right-column {
+		width: 39%;
+	}
+
+	.column-item-content {
+		margin-bottom: 10pt;
+	}
+
+	.left-column-item {
+		break-inside: avoid;
+	}
+
+	.print-note {
+		display: block;
+		margin-top: 4pt;
+		font-style: italic;
+		color: rgba(0, 0, 0, 0.55);
+	}
 }
-
-
-
-
-
-
-

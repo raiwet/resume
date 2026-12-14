@@ -1,0 +1,82 @@
+# Cleanup notes: raiwet.ca/resume
+
+Nothing looks different: the page was checked against screenshots taken
+before the cleanup (phone and desktop, light and dark, two colour schemes),
+and the printed version still comes out as the same 4 pages.
+
+## The big one: the Employment History timeline
+The grid used to be ~1,000 lines of hand-typed boxes (4 per year for each of
+6 industries). It's now built from a short list of jobs in
+`assets/js/timeline.js`, one line per job:
+
+    ['mining', '2018Q1', '2021Q2', 'SS', '#mining'],
+
+Add a job by adding a line. New years appear automatically each January.
+index.html went from about 1,940 lines to about 910.
+
+## Fixes
+- Added `<!DOCTYPE html>`, `lang="en"` and `<meta charset>`.
+- The email link was `mailto:michael[at]raiwet.ca`, which doesn't open a
+  usable email. It's now `mailto:michael@raiwet.ca` (the address was already
+  shown on the page).
+- Scripts load with `defer`, so they can't run before the page exists.
+  The Download button's scroll check uses the current `scrollY` instead of
+  the outdated `pageYOffset`.
+- Removed duplicated link-preview tags.
+
+## Tidying
+- Uses Font Awesome's minified stylesheets.
+- main.css: removed empty rules, unused rules (.download-link,
+  .selected-works-item-year-published), duplicates (.company-row,
+  .div-table-year-group, a repeated .address-column rule), an outdated
+  `-webkit-sticky`, a `vertical-align` that had no effect, a double `;;`,
+  and the placeholder "Preamble" comment.
+- Logo SVG: removed leftover editor attributes and duplicate ids.
+- Decorative icons are hidden from screen readers.
+
+## Round 2
+- Download button moved to the bottom right.
+- Timeline scroll bar: thin and rounded with no arrows, on the page
+  background, in the day's theme colour (brighter in dark mode).
+- main.css fully reorganized into 12 numbered sections with a contents list
+  at the top, consistent formatting, and comments explaining each part.
+  Checked against screenshots: the reorganization alone changes nothing.
+- Removed all Twitter/X tags; added og:site_name, og:locale, og:image:alt.
+- Fixed ~30 typos and grammar slips (logistics, Lampman, stakeholders,
+  operating systems, Saskatchewan, autocorrelation, and more).
+- Fixed two HTML bugs in the Tallman and Saskatchewan Geological Survey
+  sections: an unclosed list item, and two bullet points run together.
+
+## Round 3: privacy
+- Street address replaced with "Regina, SK", now in the right-hand contact
+  column so it shows on every screen size (the old address column was hidden
+  on smaller screens).
+- Phone number commented out, so it's easy to bring back.
+- Removed the CSS that only the old address column used.
+
+## Round 4
+- One job list: assets/js/resume.js now holds all jobs and education. The
+  timeline, the job descriptions and the PDF are all built from it
+  (timeline.js is replaced; delete it). See RESUME-GUIDE.md.
+- Role colours alternate automatically within each job.
+- The page is now the PDF: a print layout (Letter, 2 pages, always violet on
+  white) modelled on your old PDF. The Download button opens Save as PDF.
+  Tested to stay at 2 pages even with wider fonts than Mac or Windows use.
+- Items from your old PDF added to the web page: Defensive Driving, QGIS,
+  HomeLab, ArcGIS Pro / Leapfrog Geo names, and the MS Access → MX Deposit
+  database bullet point.
+- Certificates: Wilderness First Aid and CPR (expires 2029-05-25) replaces
+  First Aid/CPR; Ground Disturbance and H2S Alive hidden (commented out).
+- Header: contact columns grouped together on the right instead of spread out.
+- High school line reworded: "with a 76.5% average".
+- Icons switched to inline SVG (see raiwet.ca's ICONS.md); Google Analytics
+  removed.
+
+## Round 5
+- The PDF now prints in the light version of the day's colour scheme instead
+  of always violet. Dark mode never affects printing.
+
+## Round 6
+- The second role colour (timeline boxes and job titles) is now a shade of
+  the day's colour instead of a contrasting colour. Needs the updated
+  schemes.css from raiwet.ca.
