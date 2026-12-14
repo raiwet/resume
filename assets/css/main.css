@@ -201,11 +201,16 @@ sup {
 	height: 60px;
 }
 
+/* Section icons line up with the left edge of the content below them */
 .content .icon {
+	justify-content: flex-start;
+	width: auto;
+	padding: 10px 0.85rem 10px 0;
 	font-size: 1.6rem;
 }
 
 .content .icon-heading-heading {
+	padding-left: 0;
 	font-size: 1.3rem;
 }
 
@@ -275,7 +280,8 @@ sup {
 
 .row-cell {
 	justify-content: space-between;
-	color: rgba(255, 255, 255, 0.4);
+	color: #ffffff;
+	font-weight: 600;
 }
 
 /* One box per quarter */
@@ -288,11 +294,14 @@ sup {
 	cursor: default;
 }
 
-.table-job {
+.table-job, .table-job-alt {
 	background: var(--accent-color);
+	transition: background 0.8s;
 }
 
-.table-job-alt {
+/* A job's second role shows in the shade colour for a few seconds after the
+   job reaches the top of the page or is clicked (assets/js/resume.js) */
+.table-job-alt.lit {
 	background: var(--accent-color-shade);
 }
 
@@ -326,6 +335,25 @@ sup {
 	.div-table-container {
 		scrollbar-width: thin;
 		scrollbar-color: color-mix(in srgb, var(--accent-color) 70%, var(--bg)) var(--bg);
+	}
+}
+
+
+/* Pinned while scrolling through Employment History, on screens with room
+   for it (not phones or short windows) */
+@media screen and (min-width: 701px) and (min-height: 760px) {
+	.employment .timeline {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		padding-top: 0.75rem;
+		background: var(--bg);
+		border-bottom: 1px solid transparent;
+		transition: border-color 0.3s;
+	}
+
+	.employment .timeline.stuck {
+		border-bottom-color: var(--resume-grey);
 	}
 }
 
@@ -379,7 +407,34 @@ sup {
 }
 
 .job-color-alt {
+	color: var(--accent-color);
+	transition: color 0.8s;
+}
+
+.lit .job-color-alt {
 	color: var(--accent-color-shade);
+}
+
+/* Job titles sit on their own line above the description */
+#job-history .job-row {
+	flex-direction: column;
+}
+
+#job-history .job-title-column {
+	width: auto;
+	min-width: 0;
+	padding: 0.1rem 0 0.4rem;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+#job-history .job-description-column {
+	width: 100%;
+}
+
+/* Jumping to a job from the timeline: stop it hiding under the pinned timeline */
+.job-item {
+	scroll-margin-top: calc(var(--sticky-h, 0px) + 0.75rem);
 }
 
 /* Company names: the two highlighted letters match the timeline boxes */
@@ -399,18 +454,23 @@ sup {
 /* ── 7. Lists ────────────────────────────────── */
 
 /* Bulleted lists */
-.normal-list ul {
+.normal-list > ul {
 	margin: 0;
-	padding-left: 1.62rem;
-	list-style: '\2022';
+	padding: 0;
+	list-style: none;
 }
 
-.normal-list li {
+.normal-list > ul > li {
+	position: relative;
 	padding-bottom: 0.6rem;
-	padding-left: 1.82rem;
+	padding-left: 1.45rem;
 }
 
-.normal-list li::marker {
+/* The bullet sits at the left edge, under the section icon */
+.normal-list > ul > li::before {
+	content: '\2022';
+	position: absolute;
+	left: 0.15rem;
 	color: var(--resume-grey);
 }
 
@@ -571,7 +631,9 @@ button.footer {
 	}
 
 	.contact-section {
-		justify-content: space-around;
+		flex-wrap: wrap;
+		justify-content: center;
+		gap: 0 1.5rem;
 		width: 100%;
 	}
 
@@ -629,6 +691,21 @@ button.footer {
 		margin: 0.45in 0.5in 0.4in;
 	}
 
+	/* Chrome, Edge and Firefox: no page margin, so there's no room for the
+	   browser's date / address / page-number header and footer. The page's
+	   own spacing becomes padding on .container, repeated on every page.
+	   (Safari keeps normal margins; its header and footer are off by default.) */
+	@supports (box-decoration-break: clone) {
+		@page {
+			margin: 0;
+		}
+
+		.container {
+			padding: 0.45in 0.5in 0.4in;
+			box-decoration-break: clone;
+		}
+	}
+
 	html, html[data-scheme] {
 		--bg: #ffffff;
 		--text: rgba(0, 0, 0, 0.85);
@@ -651,6 +728,7 @@ button.footer {
 	}
 
 	.container {
+		box-sizing: border-box;
 		width: 100%;
 		max-width: none;
 		margin: 0;
@@ -751,6 +829,20 @@ button.footer {
 		height: 12.5pt;
 	}
 
+	/* Hairline grid lines */
+	.timeline-headings-item, .div-table-row, .row-year, .row-cell div, .row-cell a {
+		border-width: 0.5px;
+	}
+
+	/* On paper the second role always shows in the shade colour */
+	.table-job-alt {
+		background: var(--accent-color-shade);
+	}
+
+	.job-color-alt {
+		color: var(--accent-color-shade);
+	}
+
 	/* Job history (block layout so pages can break between jobs) */
 	.history {
 		display: block;
@@ -770,6 +862,10 @@ button.footer {
 		color: var(--accent-color);
 	}
 
+	#job-history .job-title-column {
+		padding: 1pt 0 2.5pt;
+	}
+
 	.job-title-column {
 		width: 13%;
 		min-width: 0;
@@ -780,17 +876,17 @@ button.footer {
 		width: 87%;
 	}
 
-	.normal-list ul {
-		padding-left: 0.9em;
+	#job-history .job-description-column {
+		width: 100%;
 	}
 
-	.normal-list li {
-		padding-left: 0.9em;
+	.normal-list > ul > li {
+		padding-left: 1.1em;
 		padding-bottom: 2.5pt;
 	}
 
-	.inline-list ul, .inline-list li {
-		padding: 0;
+	.normal-list > ul > li::before {
+		left: 0;
 	}
 
 	.inline-list li:after {

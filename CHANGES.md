@@ -1,5 +1,19 @@
 # Cleanup notes: raiwet.ca/resume
 
+## December 13, 2026 update
+- Page 2 (skills, certificates, etc.) and Selected Works now come from
+  `assets/js/resume.js` (`sections` and `selectedWorks`), like the jobs.
+  Same content, checked item by item.
+- PDF: no browser header/footer (date, URL, page numbers), thinner table lines.
+- Timeline labels (SS, Ax, …) are white and bolder, so they're easier to read.
+- Contact icons line up with the left edge of the text below.
+- Job titles sit on their own line above the description.
+- Employment History heading and timeline stay pinned while scrolling through
+  the jobs (on computer screens); the job at the top, or one you click, lights
+  up in the lighter shade for about 5 seconds.
+- Still prints on 2 pages (also tested with wider fallback fonts).
+
+
 Nothing looks different: the page was checked against screenshots taken
 before the cleanup (phone and desktop, light and dark, two colour schemes),
 and the printed version still comes out as the same 4 pages.

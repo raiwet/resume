@@ -10,9 +10,9 @@ so there's only one thing to keep up to date.
 | Jobs (timeline + job descriptions) | `assets/js/resume.js`, the `jobs` list |
 | Education | `assets/js/resume.js`, the `education` list |
 | Timeline rows, first year, years shown on the PDF | top of `assets/js/resume.js` |
-| Skills, volunteering, interests, certificates, software, hobbies | `index.html` |
+| Page 2: skills, volunteering, interests, certificates, software, languages, hobbies, references | `assets/js/resume.js`, the `sections` list |
+| Selected Works (website only) | `assets/js/resume.js`, the `selectedWorks` list |
 | Contact details in the header | `index.html`, near the top |
-| Selected Works (website only) | `index.html`, near the bottom |
 | Colours, spacing, print layout | `assets/css/main.css` |
 
 ## Adding a job
@@ -47,17 +47,53 @@ first), and change the details:
   of that job's `roles`. The two colours alternate automatically.
 - `print: false` keeps a job on the website but off the PDF.
 
-## Adding or removing a certificate
+## Page 2 sections
 
-In `index.html`, find the Certificates list and add a line in alphabetical order:
+Each box on page 2 is one block in the `sections` list in
+`assets/js/resume.js`, in the order it appears (top to bottom) in its column:
 
-    <li>Certificate Name</li>
+    {
+        column: "right",          // "left" or "right"
+        title: "Certificates",
+        icon: "address-card",     // any icon from the icons list in the file
+        style: "inline",          // "bullets", "inline" (• between) or "text"
+        items: [
+            "Common Safety Orientation",
+            { text: "Wilderness First Aid and CPR", note: "Expires: 2029-05-25" },
+            // "H2S Alive",       // hidden: turn back on once renewed
+        ],
+    },
 
-To show an expiry date when someone hovers over it:
-`<li title="Expires: 2029-05-25">Wilderness First Aid and CPR</li>`.
+- **Add an item:** add a line in "quotes" with a comma after it.
+- **Hover note** (like an expiry date): write it as `{ text: "…", note: "…" }`.
+- **Hide without deleting:** put `//` at the start of the line.
+- **New section:** copy a whole block, change the title, icon and items. To
+  move a section, cut and paste its block.
+- After adding a lot, make a test PDF to check it still fits on 2 pages.
 
-To hide one without deleting it, wrap it in `<!-- … -->`, like H2S Alive and
-Ground Disturbance are now.
+## Selected Works
+
+One block per work in `selectedWorks` (newest first). Put the PDF in
+`assets/pdf/selected-works/…` and point `file` at it:
+
+    {
+        year: "2016",
+        title: "Subglacial Lakes",
+        file: "assets/pdf/selected-works/posters/geol-429.pdf",
+        type: "Academic poster",
+        course: "GEOL 429: Glacial & Periglacial Geology",
+        summary: `A short paragraph. Backticks let you use "quotes" and apostrophes.`,
+    },
+
+Selected Works only appears on the website, never on the PDF.
+
+## Employment History on screen
+
+On a computer screen (at least 701 px wide and 760 px tall), the heading and
+timeline stay pinned to the top while you scroll through the jobs. As each job
+reaches the top, or when you click a job title or a timeline box, its
+timeline boxes and title light up in the lighter shade for about 5 seconds,
+then fade back. Phones and the PDF show it normally.
 
 ## Making the PDF
 
@@ -70,6 +106,9 @@ after scrolling) or press Cmd+P / Ctrl+P. Choose **Save as PDF**.
 - The timeline shows the most recent 12 years and leaves out the Service row.
 - Old jobs marked `print: false`, Instagram, the Selected Works and the
   Download button are left out. LinkedIn and GitHub print as their addresses.
+- Chrome, Edge and Firefox leave off their date/URL header and page-number
+  footer automatically. In Safari, untick **Print headers and footers** if it
+  is on (it's off by default).
 - Phone and street address aren't on the page. For applications, add them in
   your email or cover letter.
 
