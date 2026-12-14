@@ -14,8 +14,8 @@
 //   print      true = include in the printed / PDF resume, false = website only
 //   companies  company names; put [square brackets] around the two letters
 //              shown in the timeline boxes, e.g. "[Ax]iom Group Ltd."
-//   roles      one block per position, newest first. Titles alternate between
-//              the two theme colours automatically.
+//   roles      one block per position, newest first. Hovering a title on the
+//              website highlights that role's boxes on the timeline.
 //     title    the job title
 //     when     the quarters worked: "2024Q2" or a range "2024Q2-2025Q1".
 //              Q1 = Jan–Mar, Q2 = Apr–Jun, Q3 = Jul–Sep, Q4 = Oct–Dec.
@@ -551,8 +551,8 @@ const selectedWorks = [
 				? `<div class="company-row inline-list"><ul>${job.companies.map(c => `<li class="hover-area">${highlight(c)}</li>`).join('')}</ul></div>`
 				: `<div class="company-row"><div class="hover-area">${highlight(job.companies[0])}</div></div>`;
 			const roles = job.roles.map((role, i) => `
-				<div class="job-row">
-					<div class="job-title-column ${i % 2 ? 'job-color-alt' : 'job-color'}">${esc(role.title)}</div>
+				<div class="job-row" id="${job.id}-${i + 1}">
+					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}">${esc(role.title)}</div>
 					<div class="job-description-column normal-list">${bulletList(role.bullets)}</div>
 				</div>`).join('');
 			return `<div class="job-item${job.print ? '' : ' no-print'}" id="${job.id}">${names}${roles}</div>`;
@@ -633,7 +633,7 @@ const selectedWorks = [
 				const [from, to = from] = range.split('-');
 				lastYear = Math.max(lastYear, Number(to.slice(0, 4)));
 				for (let n = quarter(from); n <= quarter(to); n++) {
-					filled[job.industry + n] = `<a href="#${job.id}" class="${i % 2 ? 'table-job-alt' : 'table-job'}">${esc(letters)}</a>`;
+					filled[job.industry + n] = `<a href="#${job.id}-${i + 1}" class="table-job${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}">${esc(letters)}</a>`;
 				}
 			}
 		});
@@ -655,10 +655,15 @@ const selectedWorks = [
 	}
 	grid.innerHTML = html;
 
-	// Sticky timeline: keep jobs from hiding under it when jumping to one
+	// Sticky timeline and company names: measure them so a job title you jump
+	// to from the timeline lands just below them instead of hiding underneath
 	const timeline = document.querySelector('.employment .timeline');
-	const setStickyHeight = () => document.documentElement.style.setProperty('--sticky-h',
-		timeline && getComputedStyle(timeline).position === 'sticky' ? timeline.offsetHeight + 'px' : '0px');
+	const setStickyHeight = () => {
+		const root = document.documentElement.style;
+		const company = document.querySelector('#job-history .company-row');
+		root.setProperty('--sticky-h', timeline && getComputedStyle(timeline).position === 'sticky' ? timeline.offsetHeight + 'px' : '0px');
+		root.setProperty('--company-h', company && getComputedStyle(company).position === 'sticky' ? company.offsetHeight + 'px' : '0px');
+	};
 	setStickyHeight();
 	window.addEventListener('resize', setStickyHeight);
 	// A thin line under the pinned timeline while jobs scroll beneath it
@@ -670,37 +675,19 @@ const selectedWorks = [
 		markStuck();
 	}
 
-	// Role colours: every role normally shows in the day's colour. For about
-	// five seconds after a job reaches the top of the page (or its title or
-	// timeline boxes are clicked), its second role shows in the shade colour
-	// so the roles can be told apart, then fades back.
-	const timers = {};
-	const showRoles = id => {
-		const parts = [document.getElementById(id), ...grid.querySelectorAll(`a[href="#${CSS.escape(id)}"]`)].filter(Boolean);
-		parts.forEach(el => el.classList.add('lit'));
-		clearTimeout(timers[id]);
-		timers[id] = setTimeout(() => parts.forEach(el => el.classList.remove('lit')), 5000);
+	// Hovering a job title (or one of its boxes) highlights that role's boxes
+	// on the timeline by fading the others. Each title and box carries a
+	// data-role like "axiom-group-2" (job id + role number), set above.
+	const highlightRole = role => {
+		grid.classList.toggle('timeline-focus', !!role);
+		grid.querySelectorAll('.hl').forEach(el => el.classList.remove('hl'));
+		if (role) grid.querySelectorAll(`[data-role="${CSS.escape(role)}"]`).forEach(el => el.classList.add('hl'));
 	};
-
-	document.querySelectorAll('#job-history .job-item').forEach(item => {
-		item.querySelectorAll('.job-title-column').forEach(t => t.addEventListener('click', () => showRoles(item.id)));
-	});
-	grid.addEventListener('click', e => {
-		const a = e.target.closest('a[href^="#"]');
-		if (a) showRoles(a.getAttribute('href').slice(1));
-	});
-
-	if ('IntersectionObserver' in window) {
-		let observer;
-		const watch = () => {
-			if (observer) observer.disconnect();
-			const top = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sticky-h')) || 0;
-			observer = new IntersectionObserver(entries => entries.forEach(entry => {
-				if (entry.isIntersecting) showRoles(entry.target.id);
-			}), { rootMargin: `-${top}px 0px -${Math.max(0, innerHeight - top - 140)}px 0px` });  // a 140px band just below the pinned timeline
-			document.querySelectorAll('#job-history .job-item').forEach(item => observer.observe(item));
-		};
-		watch();
-		window.addEventListener('resize', watch);
+	const roleOf = e => e.target.closest && e.target.closest('[data-role]');
+	for (const area of [grid, history].filter(Boolean)) {
+		area.addEventListener('mouseover', e => { const el = roleOf(e); if (el) highlightRole(el.dataset.role); });
+		area.addEventListener('mouseout', e => { if (roleOf(e)) highlightRole(null); });
+		area.addEventListener('focusin', e => { const el = roleOf(e); if (el) highlightRole(el.dataset.role); });
+		area.addEventListener('focusout', () => highlightRole(null));
 	}
 })();

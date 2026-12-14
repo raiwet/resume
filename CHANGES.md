@@ -5,12 +5,15 @@
   `assets/js/resume.js` (`sections` and `selectedWorks`), like the jobs.
   Same content, checked item by item.
 - PDF: no browser header/footer (date, URL, page numbers), thinner table lines.
-- Timeline labels (SS, Ax, …) are white and bolder, so they're easier to read.
+- Timeline labels (SS, Ax, …) are white and slightly bolder, so they're easier to read.
 - Contact icons line up with the left edge of the text below.
 - Job titles sit on their own line above the description.
 - Employment History heading and timeline stay pinned while scrolling through
-  the jobs (on computer screens); the job at the top, or one you click, lights
-  up in the lighter shade for about 5 seconds.
+  the jobs (on computer screens), with the company name pinned under them.
+  Hovering a job title highlights its timeline boxes; clicking a box jumps to
+  its title. No more alternate colours for roles on screen; the PDF still
+  alternates them so roles at the same employer can be told apart.
+- PDF: bullets and dots are in the day's colour, like the icons.
 - Still prints on 2 pages (also tested with wider fallback fonts).
 
 

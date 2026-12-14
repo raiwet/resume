@@ -44,7 +44,7 @@ first), and change the details:
 - `when` sets where the boxes appear on the timeline. `2027Q1` is Jan–Mar
   2027, and `2027Q1-2027Q4` is the whole year.
 - A new role at an existing employer: add a new `{ title … }` block at the top
-  of that job's `roles`. The two colours alternate automatically.
+  of that job's `roles`. The timeline links its boxes to the title for you.
 - `print: false` keeps a job on the website but off the PDF.
 
 ## Page 2 sections
@@ -90,10 +90,11 @@ Selected Works only appears on the website, never on the PDF.
 ## Employment History on screen
 
 On a computer screen (at least 701 px wide and 760 px tall), the heading and
-timeline stay pinned to the top while you scroll through the jobs. As each job
-reaches the top, or when you click a job title or a timeline box, its
-timeline boxes and title light up in the lighter shade for about 5 seconds,
-then fade back. Phones and the PDF show it normally.
+timeline stay pinned to the top while you scroll through the jobs, and each
+company name stays pinned just under it while you're within that company.
+Hovering over a job title highlights that role's boxes on the timeline (the
+other boxes fade). Clicking a box jumps to its job title, just below the
+pinned company name. Phones and the PDF show it all normally.
 
 ## Making the PDF
 
