@@ -75,7 +75,8 @@
 
 html {
 	--icon-space: 25px;
-	--resume-grey: var(--brand);  /* lines and bullets: the darker logo colour */
+	--resume-grey: var(--brand);  /* bullets and the pinned company line: the darker logo colour */
+	--table-line: var(--text);    /* timeline grid lines: same colour as the headings */
 	overscroll-behavior-x: none;
 	-webkit-text-size-adjust: 100%;  /* stop iPhones enlarging text on their own */
 	text-size-adjust: 100%;
@@ -290,8 +291,8 @@ sup {
 	align-items: center;
 	height: 2.3rem;
 	padding-left: 0.8rem;
-	border-bottom: 1px solid var(--resume-grey);
-	border-right: 1px solid var(--resume-grey);
+	border-bottom: 1px solid var(--table-line);
+	border-right: 1px solid var(--table-line);
 	font-size: 0.6rem;
 	text-transform: uppercase;
 }
@@ -320,18 +321,17 @@ sup {
 .div-table-row {
 	display: flex;
 	height: 2.3rem;
-	border-bottom: 1px solid var(--resume-grey);
+	border-bottom: 1px solid var(--table-line);
 }
 
 .row-year {
 	align-items: flex-end;
 	padding-left: 0.4rem;
-	border-right: 1px solid var(--resume-grey);
+	border-right: 1px solid var(--table-line);
 }
 
 .row-cell {
 	justify-content: space-between;
-	color: var(--brand-soft-ink);
 	font-weight: 500;
 }
 
@@ -341,19 +341,21 @@ sup {
 	justify-content: center;
 	align-items: center;
 	width: 25%;
-	border-right: 1px solid var(--resume-grey);
+	border-right: 1px solid var(--table-line);
 	cursor: default;
 }
 
 .table-job {
-	background: var(--brand-soft);  /* the lighter logo colour */
-	transition: opacity 0.2s;
+	background: var(--brand);  /* the darker logo colour */
+	color: var(--brand-ink);
+	transition: background 0.2s, color 0.2s;
 }
 
-/* Hovering a job title in the list gently fades every other job's boxes so
-   that role's boxes stand out (assets/js/resume.js) */
-.timeline-focus .table-job:not(.hl) {
-	opacity: 0.75;
+/* Hovering a job title in the list turns that role's boxes the lighter logo
+   colour (assets/js/resume.js) */
+.table-job.hl {
+	background: var(--brand-soft);
+	color: var(--brand-soft-ink);
 }
 
 /* Scroll bar: thin and rounded with no arrows (like iOS), sitting on the
@@ -371,10 +373,6 @@ sup {
 	background: var(--brand);
 	border: 3px solid var(--bg);
 	border-radius: 12px;
-}
-
-.div-table-container::-webkit-scrollbar-thumb:hover {
-	background: color-mix(in srgb, var(--brand) 80%, #000000);
 }
 
 .div-table-container::-webkit-scrollbar-button {
@@ -715,9 +713,7 @@ a.footer {
 	}
 
 	/* Timeline scroll bar: full theme colour so it stands out on dark pages */
-	.div-table-container::-webkit-scrollbar-thumb:hover {
-		background: color-mix(in srgb, var(--brand) 75%, white);
-	}
+
 }
 
 
@@ -862,20 +858,20 @@ a.footer {
 	}
 
 	.timeline-headings {
-		width: 62pt;
+		width: 66pt;
 		padding-bottom: 0;
 	}
 
 	.timeline-headings-item {
-		height: 12.5pt;
+		height: 13pt;
 		padding-left: 4pt;
-		font-size: 5.6pt;
+		font-size: 6.2pt;
 	}
 
 	.div-table-container {
-		width: calc(100% - 62pt);
+		width: calc(100% - 66pt);
 		overflow: visible;
-		font-size: 5.6pt;
+		font-size: 6.2pt;
 	}
 
 	.div-table-2 {
@@ -888,15 +884,15 @@ a.footer {
 	}
 
 	.div-table-row {
-		height: 12.5pt;
+		height: 13pt;
 	}
 
-	/* On paper, roles at the same employer alternate between the day's colour
-	   and its lighter shade (timeline boxes and job titles), so they can be
+	/* On paper, roles at the same employer alternate between the darker and
+	   lighter logo colours (timeline boxes and job titles), so they can be
 	   told apart without hovering */
 	.table-job.role-alt {
-		background: var(--brand);
-		color: var(--brand-ink);
+		background: var(--brand-soft);
+		color: var(--brand-soft-ink);
 	}
 
 	.job-title-column.role-alt {
@@ -905,7 +901,7 @@ a.footer {
 
 	/* Hairline grid lines */
 	.timeline-headings-item, .div-table-row, .row-year, .row-cell div, .row-cell a {
-		border-width: 0.5px;
+		border-width: 0.25px;
 	}
 
 	/* Job history (block layout so pages can break between jobs) */

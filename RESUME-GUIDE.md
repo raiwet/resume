@@ -93,7 +93,7 @@ On a computer screen (at least 701 px wide and 760 px tall), the heading and
 timeline stay pinned to the top while you scroll through the jobs, and each
 company name stays pinned just under it (with a thin line below) while you're
 within that company. Hovering over a job title in the list highlights that
-role's boxes on the timeline (the other boxes fade slightly). Clicking a box jumps to its job title, just below the
+role's boxes on the timeline (they turn the lighter logo colour). Clicking a box jumps to its job title, just below the
 pinned company name. Phones and the PDF show it all normally.
 
 ## The PDF (made for you)
@@ -129,7 +129,7 @@ What's on the PDF:
 
 - It's laid out for **Letter** paper and prints on white in the light version
   of the scheme.
-- The timeline shows the most recent 12 years and leaves out the Service row.
+- The timeline shows the most recent 11 years and leaves out the Service row.
 - Old jobs marked `print: false`, Instagram, the Selected Works and the
   Download button are left out. LinkedIn and GitHub print as their addresses.
 - Edge, Chrome and Firefox leave off their date/URL header and page-number
