@@ -2,9 +2,9 @@
    raiwet.ca/resume
    Colours come from raiwet.ca's shared /assets/css/schemes.css
    (one scheme per day). This file only uses its variables:
-     --accent-color, --accent-color-shade (a darker / lighter shade of the
-     accent, for a second role), --accent-color-grey, --bg, --text
-   --resume-grey (below) is this page's line and label colour.
+     --brand (darker logo colour), --brand-soft (lighter logo colour),
+     --brand-soft-text, --brand-ink, --brand-soft-ink, --bg, --text
+   --resume-grey (below) is this page's line and bullet colour.
 
    Contents
      1. Base
@@ -75,7 +75,7 @@
 
 html {
 	--icon-space: 25px;
-	--resume-grey: var(--accent-color-grey);
+	--resume-grey: var(--brand);  /* lines and bullets: the darker logo colour */
 	overscroll-behavior-x: none;
 	-webkit-text-size-adjust: 100%;  /* stop iPhones enlarging text on their own */
 	text-size-adjust: 100%;
@@ -230,7 +230,7 @@ sup {
 	align-items: center;
 	width: var(--icon-space);
 	padding: 10px;
-	color: var(--accent-color);
+	color: var(--brand);
 }
 
 .icon-heading-heading {
@@ -281,29 +281,29 @@ sup {
 .timeline-headings {
 	display: flex;
 	flex-direction: column;
-	width: 102px;
+	width: 118px;
 	padding-bottom: 12px;
 }
 
 .timeline-headings-item {
 	display: flex;
 	align-items: center;
-	height: 2rem;
+	height: 2.3rem;
 	padding-left: 0.8rem;
 	border-bottom: 1px solid var(--resume-grey);
 	border-right: 1px solid var(--resume-grey);
-	font-size: 0.5rem;
+	font-size: 0.6rem;
 	text-transform: uppercase;
 }
 
 /* Scrolling grid of years. Right-to-left so it opens on the latest year. */
 .div-table-container {
 	display: flex;
-	width: calc(100% - 102px);
+	width: calc(100% - 118px);
 	overflow: auto;
 	direction: rtl;
 	white-space: nowrap;
-	font-size: 0.5rem;
+	font-size: 0.6rem;
 }
 
 .div-table-2 {
@@ -314,12 +314,12 @@ sup {
 .div-table-year-group {
 	display: flex;
 	flex-direction: column;
-	width: 6rem;
+	width: 6.8rem;
 }
 
 .div-table-row {
 	display: flex;
-	height: 2rem;
+	height: 2.3rem;
 	border-bottom: 1px solid var(--resume-grey);
 }
 
@@ -331,7 +331,7 @@ sup {
 
 .row-cell {
 	justify-content: space-between;
-	color: #ffffff;
+	color: var(--brand-soft-ink);
 	font-weight: 500;
 }
 
@@ -346,7 +346,7 @@ sup {
 }
 
 .table-job {
-	background: var(--accent-color);
+	background: var(--brand-soft);  /* the lighter logo colour */
 	transition: opacity 0.2s;
 }
 
@@ -368,13 +368,13 @@ sup {
 }
 
 .div-table-container::-webkit-scrollbar-thumb {
-	background: color-mix(in srgb, var(--accent-color) 70%, var(--bg));
+	background: var(--brand);
 	border: 3px solid var(--bg);
 	border-radius: 12px;
 }
 
 .div-table-container::-webkit-scrollbar-thumb:hover {
-	background: var(--accent-color);
+	background: color-mix(in srgb, var(--brand) 80%, #000000);
 }
 
 .div-table-container::-webkit-scrollbar-button {
@@ -385,7 +385,7 @@ sup {
 @supports not selector(::-webkit-scrollbar) {
 	.div-table-container {
 		scrollbar-width: thin;
-		scrollbar-color: color-mix(in srgb, var(--accent-color) 70%, var(--bg)) var(--bg);
+		scrollbar-color: var(--brand) var(--bg);
 	}
 }
 
@@ -466,7 +466,7 @@ sup {
 }
 
 .job-color {
-	color: var(--accent-color);
+	color: var(--brand);
 }
 
 /* Job titles sit on their own line above the description */
@@ -501,7 +501,7 @@ sup {
 }
 
 .hover-area:hover .job-hover-accent-color {
-	color: var(--accent-color);
+	color: var(--brand);
 }
 
 
@@ -581,11 +581,11 @@ sup {
 }
 
 .selected-works-item-title a:hover {
-	color: var(--accent-color);
+	color: var(--brand);
 }
 
 .selected-works-item-subtitle {
-	color: var(--resume-grey);
+	color: var(--brand-soft-text);  /* the lighter logo colour, kept readable */
 }
 
 
@@ -599,11 +599,11 @@ sup {
 	display: block;
 	width: fit-content;  /* just wide enough for the icon and text */
 	margin: 0 20px 80px auto;
-	padding: 10px 20px 10px 16px;
-	border: 1px solid var(--accent-color);
+	padding: 11px 28px 11px 22px;
+	border: 1px solid var(--brand);
 	border-radius: 50px;
-	background: var(--accent-color);
-	box-shadow: 0px 8px 15px color-mix(in srgb, var(--accent-color) 30%, transparent);
+	background: var(--brand);
+	box-shadow: 0px 8px 15px color-mix(in srgb, var(--brand) 30%, transparent);
 	opacity: 0;
 	transition: all 0.3s;
 	user-select: none;
@@ -631,7 +631,7 @@ a.footer {
 	align-items: center;
 	padding-right: 10px;
 	font-size: 2rem;
-	color: #ffffff;
+	color: var(--brand-ink);
 }
 
 .button-text {
@@ -644,7 +644,7 @@ a.footer {
 	display: flex;
 	font-size: 0.9rem;
 	font-weight: bold;
-	color: #ffffff;
+	color: var(--brand-ink);
 }
 
 .button-text-last-updated {
@@ -653,7 +653,7 @@ a.footer {
 	font-size: 0.6rem;
 	font-weight: 300;
 	line-height: 15px;
-	color: rgba(255, 255, 255, 0.5);
+	color: color-mix(in srgb, var(--brand-ink) 65%, transparent);
 }
 
 
@@ -707,7 +707,7 @@ a.footer {
 
 @media screen and (prefers-color-scheme: dark) {
 	html {
-		--resume-grey: color-mix(in srgb, var(--logo-2) 60%, transparent);
+		--resume-grey: color-mix(in srgb, var(--brand) 60%, transparent);
 	}
 
 	body {
@@ -715,18 +715,8 @@ a.footer {
 	}
 
 	/* Timeline scroll bar: full theme colour so it stands out on dark pages */
-	.div-table-container::-webkit-scrollbar-thumb {
-		background: var(--accent-color);
-	}
-
 	.div-table-container::-webkit-scrollbar-thumb:hover {
-		background: color-mix(in srgb, var(--accent-color) 75%, white);
-	}
-
-	@supports not selector(::-webkit-scrollbar) {
-		.div-table-container {
-			scrollbar-color: var(--accent-color) var(--bg);
-		}
+		background: color-mix(in srgb, var(--brand) 75%, white);
 	}
 }
 
@@ -905,11 +895,12 @@ a.footer {
 	   and its lighter shade (timeline boxes and job titles), so they can be
 	   told apart without hovering */
 	.table-job.role-alt {
-		background: var(--accent-color-shade);
+		background: var(--brand);
+		color: var(--brand-ink);
 	}
 
 	.job-title-column.role-alt {
-		color: var(--accent-color-shade);
+		color: var(--brand-soft-text);
 	}
 
 	/* Hairline grid lines */
@@ -933,7 +924,7 @@ a.footer {
 	}
 
 	.job-hover-accent-color {
-		color: var(--accent-color);
+		color: var(--brand);
 	}
 
 	#job-history .job-title-column {
@@ -961,12 +952,12 @@ a.footer {
 
 	.normal-list > ul > li::before {
 		left: 0;
-		color: var(--accent-color);
+		color: var(--brand);
 	}
 
 	.inline-list li:after {
 		margin: 0 0.25em;
-		color: var(--accent-color);
+		color: var(--brand);
 	}
 
 	/* Page 2 */

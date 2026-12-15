@@ -1,6 +1,9 @@
 # Cleanup notes: raiwet.ca/resume
 
 ## December 13, 2026 update
+- Logo colours: icons, job titles, bullets, lines, scroll bar and Download
+  button use the darker logo colour; timeline boxes the lighter one.
+- Timeline text and boxes slightly larger; Download button roomier.
 - The Download button now downloads a ready-made PDF in the day's colours
   instead of opening the print window. GitHub makes all 12 automatically on
   every push (.github/workflows/deploy.yaml). PDFs use the Inter font.
