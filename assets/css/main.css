@@ -346,16 +346,15 @@ sup {
 }
 
 .table-job {
-	background: var(--brand);  /* the darker logo colour */
-	color: var(--brand-ink);
-	transition: background 0.2s, color 0.2s;
+	background: var(--brand-soft);  /* the lighter logo colour */
+	color: #ffffff;
+	transition: background 0.2s;
 }
 
-/* Hovering a job title in the list turns that role's boxes the lighter logo
+/* Hovering a job title in the list turns that role's boxes the darker logo
    colour (assets/js/resume.js) */
 .table-job.hl {
-	background: var(--brand-soft);
-	color: var(--brand-soft-ink);
+	background: var(--brand);
 }
 
 /* Scroll bar: thin and rounded with no arrows (like iOS), sitting on the
@@ -370,7 +369,7 @@ sup {
 }
 
 .div-table-container::-webkit-scrollbar-thumb {
-	background: var(--brand);
+	background: var(--brand-soft);
 	border: 3px solid var(--bg);
 	border-radius: 12px;
 }
@@ -383,7 +382,7 @@ sup {
 @supports not selector(::-webkit-scrollbar) {
 	.div-table-container {
 		scrollbar-width: thin;
-		scrollbar-color: var(--brand) var(--bg);
+		scrollbar-color: var(--brand-soft) var(--bg);
 	}
 }
 
@@ -629,7 +628,7 @@ a.footer {
 	align-items: center;
 	padding-right: 10px;
 	font-size: 2rem;
-	color: var(--brand-ink);
+	color: #ffffff;
 }
 
 .button-text {
@@ -642,7 +641,7 @@ a.footer {
 	display: flex;
 	font-size: 0.9rem;
 	font-weight: bold;
-	color: var(--brand-ink);
+	color: #ffffff;
 }
 
 .button-text-last-updated {
@@ -651,7 +650,7 @@ a.footer {
 	font-size: 0.6rem;
 	font-weight: 300;
 	line-height: 15px;
-	color: color-mix(in srgb, var(--brand-ink) 65%, transparent);
+	color: rgba(255, 255, 255, 0.7);
 }
 
 
@@ -865,13 +864,13 @@ a.footer {
 	.timeline-headings-item {
 		height: 13pt;
 		padding-left: 4pt;
-		font-size: 6.2pt;
+		font-size: 5.6pt;
 	}
 
 	.div-table-container {
 		width: calc(100% - 66pt);
 		overflow: visible;
-		font-size: 6.2pt;
+		font-size: 5.4pt;
 	}
 
 	.div-table-2 {
@@ -890,9 +889,12 @@ a.footer {
 	/* On paper, roles at the same employer alternate between the darker and
 	   lighter logo colours (timeline boxes and job titles), so they can be
 	   told apart without hovering */
+	.table-job {
+		background: var(--brand);
+	}
+
 	.table-job.role-alt {
 		background: var(--brand-soft);
-		color: var(--brand-soft-ink);
 	}
 
 	.job-title-column.role-alt {
@@ -901,7 +903,7 @@ a.footer {
 
 	/* Hairline grid lines */
 	.timeline-headings-item, .div-table-row, .row-year, .row-cell div, .row-cell a {
-		border-width: 0.25px;
+		border-width: 0.15px;
 	}
 
 	/* Job history (block layout so pages can break between jobs) */

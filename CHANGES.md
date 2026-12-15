@@ -1,10 +1,11 @@
 # Cleanup notes: raiwet.ca/resume
 
 ## December 13, 2026 update
-- Logo colours: icons, job titles, bullets, timeline boxes, scroll bar and
-  Download button use the darker logo colour; hovering a job title turns its
-  boxes the lighter one. Timeline lines match the heading text colour.
-- PDF: 11 years in the timeline, slightly larger, with finer lines.
+- Logo colours: icons, job titles, bullets and the Download button use the
+  darker logo colour; timeline boxes and scroll bar the lighter one, and
+  hovering a job title turns its boxes darker. White text on coloured boxes
+  and the button. Timeline lines match the heading text colour.
+- PDF: 10 years in the timeline, smaller text, finer lines.
 - Timeline text and boxes slightly larger; Download button roomier.
 - The Download button now downloads a ready-made PDF in the day's colours
   instead of opening the print window. GitHub makes all 12 automatically on

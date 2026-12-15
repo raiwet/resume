@@ -41,7 +41,7 @@ const industries = [
 // Timeline years: the website shows every year from firstYear to now;
 // the PDF shows only the most recent printYears.
 const firstYear = 2002;
-const printYears = 11;
+const printYears = 10;
 
 const jobs = [
 	{
