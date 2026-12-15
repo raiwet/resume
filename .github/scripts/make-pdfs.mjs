@@ -44,4 +44,9 @@ for (const scheme of schemes) {
 }
 
 await browser.close();
+
+// The date the PDFs were made (Regina time), shown on the Download button
+const date = new Date().toLocaleDateString('en-CA', { timeZone: 'America/Regina' });  // YYYY-MM-DD
+writeFileSync(join(outDir, 'pdf-date.json'), JSON.stringify({ date }) + '\n');
+console.log(`PDF date: ${date}`);
 console.log(problems ? `${problems} PDF(s) not 2 pages (published anyway)` : `All ${schemes.length} PDFs are 2 pages.`);

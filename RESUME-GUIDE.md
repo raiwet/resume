@@ -103,7 +103,8 @@ You don't make it: every time you push a change, GitHub opens the resume in
 a headless Chrome, saves one PDF per scheme (12, about 60 KB each) and
 publishes them with the site. It takes about 2 minutes after you push; watch
 it under the repo's **Actions** tab. Whatever the scheme, it downloads as
-"Michael Raiwet Resume.pdf".
+"Michael Raiwet Resume.pdf". The button's second line shows the date the
+PDFs were last made ("PDF · 2026-12-15").
 
 - **One-time setup:** repo **Settings → Pages → Source: GitHub Actions**
   (same as dischorus). Until then the site keeps publishing the old way and
