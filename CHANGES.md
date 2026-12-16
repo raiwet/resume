@@ -1,6 +1,7 @@
 # Cleanup notes: raiwet.ca/resume
 
 ## December 13, 2026 update
+- On phones the timeline is back to its original, more compact size.
 - Logo colours: icons, job titles, bullets and the Download button use the
   darker logo colour; timeline boxes and scroll bar the lighter one, and
   hovering a job title turns its boxes a deeper shade of the darker colour. White text on coloured boxes

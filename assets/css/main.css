@@ -697,6 +697,29 @@ a.footer {
 		flex-direction: column;
 	}
 
+	/* Phones: the timeline at its original, more compact size */
+	.timeline-headings {
+		width: 102px;
+	}
+
+	.div-table-container {
+		width: calc(100% - 102px);
+		font-size: 0.5rem;
+	}
+
+	.timeline-headings-item {
+		height: 2rem;
+		font-size: 0.5rem;
+	}
+
+	.div-table-row {
+		height: 2rem;
+	}
+
+	.div-table-year-group {
+		width: 6rem;
+	}
+
 	.logo, .job-title-column, .job-description-column {
 		width: 100%;
 	}
