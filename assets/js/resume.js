@@ -684,6 +684,10 @@ const selectedWorks = [
 				&& row.getBoundingClientRect().top <= top + 1
 				&& row.parentElement.getBoundingClientRect().bottom > row.getBoundingClientRect().bottom + 1;
 			row.classList.toggle('stuck', pinned);
+			// Being pushed up and out at the end of its company: hide it, so a
+			// sliver of it never shows under the timeline next to the next one
+			row.classList.toggle('leaving', getComputedStyle(row).position === 'sticky'
+				&& row.getBoundingClientRect().top < top - 2);
 		}
 	};
 	window.addEventListener('scroll', markStuck, { passive: true });

@@ -433,6 +433,10 @@ sup {
 		transition: border-color 0.3s;
 	}
 
+	#job-history .job-item > .company-row.leaving {
+		visibility: hidden;
+	}
+
 	/* A thin line under the company name while it's pinned */
 	#job-history .job-item > .company-row.stuck {
 		border-bottom-color: var(--resume-grey);
