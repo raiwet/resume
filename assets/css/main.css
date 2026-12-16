@@ -733,6 +733,26 @@ a.footer {
 		color: var(--text);
 	}
 
+	/* Graphite's dark-mode logo greys are too light for white letters, so its
+	   boxes (and the scroll bar, to match) use deeper graphite greys */
+	html[data-scheme="graphite"] .table-job {
+		background: #6e6e77;
+	}
+
+	html[data-scheme="graphite"] .table-job.hl {
+		background: #46464d;
+	}
+
+	html[data-scheme="graphite"] .div-table-container::-webkit-scrollbar-thumb {
+		background: #6e6e77;
+	}
+
+	@supports not selector(::-webkit-scrollbar) {
+		html[data-scheme="graphite"] .div-table-container {
+			scrollbar-color: #6e6e77 var(--bg);
+		}
+	}
+
 	/* Timeline scroll bar: full theme colour so it stands out on dark pages */
 
 }
