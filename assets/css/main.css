@@ -271,11 +271,33 @@ sup {
 /* The boxes are built by assets/js/resume.js. */
 
 .timeline-table {
+	position: relative;
 	display: flex;
 	justify-content: space-between;
 	user-select: none;
 	-webkit-user-select: none;
 	cursor: default;
+}
+
+/* A right-hand border that stays put while the years scroll underneath it.
+   Its height is the grid without the scroll bar (--timeline-grid-h, measured
+   in assets/js/resume.js). The last column's own border is dropped so the
+   edge never looks doubled. */
+.timeline-table::after {
+	content: '';
+	position: absolute;
+	top: 0;
+	right: 0;
+	width: 1px;
+	height: var(--timeline-grid-h, 100%);
+	background: var(--table-line);
+	pointer-events: none;
+	z-index: 1;  /* above the scrolling grid */
+}
+
+.div-table-year-group:last-child .row-year,
+.div-table-year-group:last-child .row-cell > :last-child {
+	border-right-color: transparent;
 }
 
 /* Industry names down the left side */
@@ -854,6 +876,15 @@ a.footer {
 	/* Timeline: recent years, full width, colours kept */
 	.timeline-table {
 		margin-bottom: 8pt;
+	}
+
+	.timeline-table::after {
+		display: none;
+	}
+
+	.div-table-year-group:last-child .row-year,
+	.div-table-year-group:last-child .row-cell > :last-child {
+		border-right-color: var(--table-line);
 	}
 
 	.timeline-headings {

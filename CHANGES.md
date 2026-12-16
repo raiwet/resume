@@ -5,7 +5,9 @@
   darker logo colour; timeline boxes and scroll bar the lighter one, and
   hovering a job title turns its boxes darker. White text on coloured boxes
   and the button. Timeline lines match the heading text colour.
-- PDF: 10 years in the timeline, smaller text, finer lines.
+- PDF: 10 years in the timeline, smaller text, finer lines; industry rows
+  with no work in those years are left out automatically.
+- Timeline highlighting only reacts to the job title text, not the whole row.
 - Timeline text and boxes slightly larger; Download button roomier.
 - The Download button now downloads a ready-made PDF in the day's colours
   instead of opening the print window. GitHub makes all 12 automatically on

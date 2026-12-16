@@ -552,7 +552,7 @@ const selectedWorks = [
 				: `<div class="company-row"><div class="hover-area">${highlight(job.companies[0])}</div></div>`;
 			const roles = job.roles.map((role, i) => `
 				<div class="job-row" id="${job.id}-${i + 1}">
-					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}">${esc(role.title)}</div>
+					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}"><span class="role-title">${esc(role.title)}</span></div>
 					<div class="job-description-column normal-list">${bulletList(role.bullets)}</div>
 				</div>`).join('');
 			return `<div class="job-item${job.print ? '' : ' no-print'}" id="${job.id}">${names}${roles}</div>`;
@@ -640,14 +640,18 @@ const selectedWorks = [
 	}
 
 	const printFrom = lastYear - printYears + 1;
+	// On the PDF, leave out a row that's switched off (print: false) or that
+	// has no work in the printed years
+	const printRow = row => row.print !== false && Object.keys(filled).some(key =>
+		key.startsWith(row.id) && Number(key.slice(row.id.length)) >= printFrom * 4);
 	headings.innerHTML = '<div class="timeline-headings-item"></div>' + industries.map(row =>
-		`<div class="timeline-headings-item${row.print === false ? ' no-print' : ''}">${esc(row.name)}</div>`).join('');
+		`<div class="timeline-headings-item${printRow(row) ? '' : ' no-print'}">${esc(row.name)}</div>`).join('');
 
 	let html = '';
 	for (let year = firstYear; year <= lastYear; year++) {
 		html += `<div class="div-table-year-group${year < printFrom ? ' no-print' : ''}"><div><div class="div-table-row row-year">${year}</div></div>`;
 		for (const row of industries) {
-			html += `<div class="div-table-row row-cell${row.print === false ? ' no-print' : ''}">`;
+			html += `<div class="div-table-row row-cell${printRow(row) ? '' : ' no-print'}">`;
 			for (let q = 0; q < 4; q++) html += filled[row.id + (year * 4 + q)] || '<div></div>';
 			html += '</div>';
 		}
@@ -663,6 +667,8 @@ const selectedWorks = [
 		const company = document.querySelector('#job-history .company-row');
 		root.setProperty('--sticky-h', timeline && getComputedStyle(timeline).position === 'sticky' ? timeline.getBoundingClientRect().height + 'px' : '0px');
 		root.setProperty('--company-h', company && getComputedStyle(company).position === 'sticky' ? company.offsetHeight + 'px' : '0px');
+		const table = grid.closest('.timeline-table');
+		if (table) root.setProperty('--timeline-grid-h', (grid.querySelector('.div-table-year-group > .div-table-row:last-child').getBoundingClientRect().bottom - table.getBoundingClientRect().top) + 'px');  // down to the last row, not the scroll bar
 	};
 	setStickyHeight();
 	window.addEventListener('resize', setStickyHeight);
@@ -684,8 +690,8 @@ const selectedWorks = [
 	window.addEventListener('resize', markStuck);
 	markStuck();
 
-	// Hovering a job title in the list gently fades the other jobs' boxes on
-	// the timeline so that role's boxes stand out. Each title and box carries a
+	// Hovering a job title in the list turns that role's boxes on the timeline
+	// the darker logo colour. Each title and box carries a
 	// data-role like "axiom-group-2" (job id + role number), set above.
 	const highlightRole = role => {
 		grid.classList.toggle('timeline-focus', !!role);
@@ -707,13 +713,14 @@ const selectedWorks = [
 		const shift = right - left > view.right - viewLeft ? right - view.right : middle;  // too wide to fit: show the newest end
 		scroller.scrollBy({ left: shift, behavior: 'smooth' });
 	};
+	// Only the title text itself counts, not the empty space beside it
 	if (history) {
 		history.addEventListener('mouseover', e => {
-			const title = e.target.closest('.job-title-column[data-role]');
-			if (title) highlightRole(title.dataset.role);
+			const title = e.target.closest('.role-title');
+			if (title) highlightRole(title.parentElement.dataset.role);
 		});
 		history.addEventListener('mouseout', e => {
-			if (e.target.closest('.job-title-column[data-role]')) highlightRole(null);
+			if (e.target.closest('.role-title')) highlightRole(null);
 		});
 	}
 })();

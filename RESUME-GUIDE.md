@@ -92,7 +92,7 @@ Selected Works only appears on the website, never on the PDF.
 On a computer screen (at least 701 px wide and 760 px tall), the heading and
 timeline stay pinned to the top while you scroll through the jobs, and each
 company name stays pinned just under it (with a thin line below) while you're
-within that company. Hovering over a job title in the list highlights that
+within that company. Hovering over a job title's text in the list highlights that
 role's boxes on the timeline (they turn the darker logo colour). Clicking a box jumps to its job title, just below the
 pinned company name. Phones and the PDF show it all normally.
 
@@ -129,7 +129,8 @@ What's on the PDF:
 
 - It's laid out for **Letter** paper and prints on white in the light version
   of the scheme.
-- The timeline shows the most recent 10 years and leaves out the Service row.
+- The timeline shows the most recent 10 years, and only the industry rows
+  with work in those years (the Service row is always left out).
 - Old jobs marked `print: false`, Instagram, the Selected Works and the
   Download button are left out. LinkedIn and GitHub print as their addresses.
 - Edge, Chrome and Firefox leave off their date/URL header and page-number
