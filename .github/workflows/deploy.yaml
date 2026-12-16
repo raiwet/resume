@@ -34,12 +34,19 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: raiwet/raiwet.github.io
-          path: site
+          path: main
 
       - name: Get the resume
         uses: actions/checkout@v7
         with:
-          path: site/resume
+          path: resume
+
+      # Each repo's website is its docs/ folder. Put them together the way
+      # raiwet.ca serves them: the main site at the top, the resume in /resume.
+      - name: Assemble the site
+        run: |
+          cp -r main/docs site
+          cp -r resume/docs site/resume
 
       - name: Configure Pages
         uses: actions/configure-pages@v6
@@ -47,7 +54,7 @@ jobs:
       - name: Install the PDF maker (headless Chrome)
         run: |
           mkdir -p "${RUNNER_TEMP}/pdf"
-          cp site/resume/.github/scripts/make-pdfs.mjs "${RUNNER_TEMP}/pdf/"
+          cp resume/.github/scripts/make-pdfs.mjs "${RUNNER_TEMP}/pdf/"
           cd "${RUNNER_TEMP}/pdf"
           npm init -y > /dev/null
           npm install --no-audit --no-fund "playwright@${PLAYWRIGHT_VERSION}"
@@ -58,9 +65,6 @@ jobs:
           python3 -m http.server 8000 --directory site > /dev/null 2>&1 &
           sleep 2
           node "${RUNNER_TEMP}/pdf/make-pdfs.mjs" site http://localhost:8000
-
-      - name: Leave out files that aren't part of the website (guides, notes)
-        run: rm -rf site/resume/_docs site/resume/README.md
 
       - name: Upload site
         uses: actions/upload-pages-artifact@v5

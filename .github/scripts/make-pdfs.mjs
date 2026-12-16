@@ -3,8 +3,8 @@
 //
 //   node make-pdfs.mjs <site folder> <base url>
 //
-// <site folder>/resume is this repo; <site folder> also holds the main site
-// (raiwet.github.io) for the shared colours. <base url> serves <site folder>.
+// <site folder> is the main site's docs/ with this repo's docs/ copied into
+// <site folder>/resume (see deploy.yaml). <base url> serves <site folder>.
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
@@ -39,7 +39,7 @@ for (const scheme of schemes) {
 	console.log(`${scheme}: ${pages} pages`);
 	if (pages !== 2) {
 		problems++;
-		console.log(`::warning title=Resume PDF is ${pages} pages::The ${scheme} PDF came out at ${pages} pages instead of 2. Trim some text (see _docs/resume.md).`);
+		console.log(`::warning title=Resume PDF is ${pages} pages::The ${scheme} PDF came out at ${pages} pages instead of 2. Trim some text (see guides/resume.md).`);
 	}
 }
 

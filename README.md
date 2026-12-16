@@ -1,12 +1,12 @@
 # resume
 
 Michael Raiwet's resume: [raiwet.ca/resume](https://raiwet.ca/resume).
-Edit `assets/js/resume.js`; GitHub makes the PDFs automatically.
+
+The website is in `docs/`; edit `docs/assets/js/resume.js`. GitHub makes the
+PDFs and publishes `docs/` automatically (`.github/workflows/deploy.yaml`).
+This README and `guides/` aren't on the website.
 
 ## Guides
 
-- [How to update the resume](_docs/resume.md)
-- [Change log](_docs/changes.md)
-
-`_docs/` and this README aren't published on the website:
-the publishing step in `.github/workflows/deploy.yaml` leaves them out.
+- [How to update the resume](guides/resume.md) (file paths in it are inside `docs/`)
+- [Change log](guides/changes.md)
