@@ -367,7 +367,9 @@ sup {
 	cursor: default;
 }
 
-.table-job {
+/* (:visited too: the boxes are links, and clicked ones otherwise lose their
+   white letters to the general link style) */
+.table-job, .table-job:visited {
 	background: var(--logo-2);  /* the lighter logo colour, same as the scroll bar */
 	color: #ffffff;
 	transition: background 0.2s;
