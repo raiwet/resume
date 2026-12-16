@@ -39,7 +39,7 @@ for (const scheme of schemes) {
 	console.log(`${scheme}: ${pages} pages`);
 	if (pages !== 2) {
 		problems++;
-		console.log(`::warning title=Resume PDF is ${pages} pages::The ${scheme} PDF came out at ${pages} pages instead of 2. Trim some text (see RESUME-GUIDE.md).`);
+		console.log(`::warning title=Resume PDF is ${pages} pages::The ${scheme} PDF came out at ${pages} pages instead of 2. Trim some text (see _docs/resume.md).`);
 	}
 }
 

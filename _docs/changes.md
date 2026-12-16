@@ -89,7 +89,7 @@ index.html went from about 1,940 lines to about 910.
 ## Round 4
 - One job list: assets/js/resume.js now holds all jobs and education. The
   timeline, the job descriptions and the PDF are all built from it
-  (timeline.js is replaced; delete it). See RESUME-GUIDE.md.
+  (timeline.js is replaced; delete it). See _docs/resume.md.
 - Role colours alternate automatically within each job.
 - The page is now the PDF: a print layout (Letter, 2 pages, always violet on
   white) modelled on your old PDF. The Download button opens Save as PDF.
@@ -101,7 +101,7 @@ index.html went from about 1,940 lines to about 910.
   First Aid/CPR; Ground Disturbance and H2S Alive hidden (commented out).
 - Header: contact columns grouped together on the right instead of spread out.
 - High school line reworded: "with a 76.5% average".
-- Icons switched to inline SVG (see raiwet.ca's ICONS.md); Google Analytics
+- Icons switched to inline SVG (see _docs/icons.md in the main site's repo); Google Analytics
   removed.
 
 ## Round 5
