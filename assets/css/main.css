@@ -733,6 +733,16 @@ a.footer {
 		color: var(--text);
 	}
 
+	/* Timeline boxes: on dark pages the lighter logo colour is lifted a little
+	   further, so hovering (the darker logo colour) clearly stands out */
+	.table-job {
+		background: color-mix(in srgb, var(--logo-2) 80%, #ffffff);
+	}
+
+	.table-job.hl {
+		background: var(--logo-1);
+	}
+
 	/* Timeline scroll bar: full theme colour so it stands out on dark pages */
 
 }
