@@ -52,9 +52,12 @@ const jobs = [
 		roles: [
 			{
 				title: "Precambrian Research Geologist",
-				when: ["2026Q2"],
+				when: ["2026Q2-2026Q4"],
 				bullets: [
-					"Coordinate and plan logistics for two reconnaissance till sampling programs in eastern and central Saskatchewan",
+					[
+						"Coordinate, plan logistics and execute two reconnaissance till sampling programs in western and central Saskatchewan",
+						"present results of till sampling programs at the 2026 Saskatchewan Geological Exchange conference",
+					]
 					[
 						"Administering the Targeted Mineral Exploration Incentive",
 						"review application and verification data to ensure work and expenditures are applicable and accurate",
