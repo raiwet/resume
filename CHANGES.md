@@ -3,7 +3,7 @@
 ## December 13, 2026 update
 - Logo colours: icons, job titles, bullets and the Download button use the
   darker logo colour; timeline boxes and scroll bar the lighter one, and
-  hovering a job title turns its boxes darker. White text on coloured boxes
+  hovering a job title turns its boxes a deeper shade of the darker colour. White text on coloured boxes
   and the button. Timeline lines match the heading text colour.
 - PDF: 10 years in the timeline, smaller text, finer lines; industry rows
   with no work in those years are left out automatically.

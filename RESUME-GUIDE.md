@@ -93,7 +93,7 @@ On a computer screen (at least 701 px wide and 760 px tall), the heading and
 timeline stay pinned to the top while you scroll through the jobs, and each
 company name stays pinned just under it (with a thin line below) while you're
 within that company. Hovering over a job title's text in the list highlights that
-role's boxes on the timeline (they turn the darker logo colour). Clicking a box jumps to its job title, just below the
+role's boxes on the timeline (they turn a deeper shade of the darker logo colour). Clicking a box jumps to its job title, just below the
 pinned company name. Phones and the PDF show it all normally.
 
 ## The PDF (made for you)

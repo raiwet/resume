@@ -368,15 +368,15 @@ sup {
 }
 
 .table-job {
-	background: var(--brand-soft);  /* the lighter logo colour */
+	background: var(--logo-2);  /* the lighter logo colour, same as the scroll bar */
 	color: #ffffff;
 	transition: background 0.2s;
 }
 
-/* Hovering a job title in the list turns that role's boxes the darker logo
-   colour (assets/js/resume.js) */
+/* Hovering a job title in the list turns that role's boxes a deeper shade of
+   the darker logo colour (assets/js/resume.js) */
 .table-job.hl {
-	background: var(--brand);
+	background: color-mix(in srgb, var(--logo-1) 80%, #000000);
 }
 
 /* Scroll bar: thin and rounded with no arrows (like iOS), sitting on the
@@ -391,7 +391,7 @@ sup {
 }
 
 .div-table-container::-webkit-scrollbar-thumb {
-	background: var(--brand-soft);
+	background: var(--logo-2);  /* matches the timeline boxes */
 	border: 3px solid var(--bg);
 	border-radius: 12px;
 }
@@ -404,7 +404,7 @@ sup {
 @supports not selector(::-webkit-scrollbar) {
 	.div-table-container {
 		scrollbar-width: thin;
-		scrollbar-color: var(--brand-soft) var(--bg);
+		scrollbar-color: var(--logo-2) var(--bg);
 	}
 }
 
@@ -731,16 +731,6 @@ a.footer {
 
 	body {
 		color: var(--text);
-	}
-
-	/* Timeline boxes: on dark pages the lighter logo colour is lifted a little
-	   further, so hovering (the darker logo colour) clearly stands out */
-	.table-job {
-		background: color-mix(in srgb, var(--logo-2) 80%, #ffffff);
-	}
-
-	.table-job.hl {
-		background: var(--logo-1);
 	}
 
 	/* Timeline scroll bar: full theme colour so it stands out on dark pages */
