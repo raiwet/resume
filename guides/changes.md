@@ -1,5 +1,19 @@
 # Cleanup notes: raiwet.ca/resume
 
+## December 17, 2026 cleanup
+- Deleted the five old resume PDFs (2022–2025 and the undated one). Nothing
+  linked to them, but they were still public, with your phone number and
+  past addresses.
+- Removed the phone number from the commented-out contact line in
+  `index.html` (it was visible in the page source); it's now a placeholder.
+- Deleted unused files: the `assets/font-awesome` folder (14 MB of Pro files),
+  `assets/svg/` and the Twitter image. The tab icon, home-screen icon and
+  link-preview image now come from the main site, like the colours.
+- Logo colours use the shared `fill-logo-1` to `fill-logo-4` classes instead
+  of `style=""` on each shape; tidied its indentation.
+- `.gitignore` trimmed to the few files a computer might add (it had leftover
+  Hugo rules from the blog).
+
 ## December 13, 2026 update
 - On phones the timeline is back to its original, more compact size.
 - Logo colours: icons, job titles, bullets and the Download button use the

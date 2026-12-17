@@ -122,8 +122,8 @@ PDFs were last made ("PDF · 2026-12-15").
 - The files: `.github/workflows/deploy.yaml` (the steps) and
   `.github/scripts/make-pdfs.mjs` (saves the PDFs). You shouldn't need to
   touch either.
-- Your older dated PDFs in `assets/pdf/resume/` stay as your history;
-  `michael-raiwet-resume.pdf` there is no longer used and can be deleted.
+- Old PDFs aren't kept on the site: they had your phone number and past
+  addresses. Keep any you want for your records on your own computer.
 
 What's on the PDF:
 

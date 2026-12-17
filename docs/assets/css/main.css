@@ -95,8 +95,8 @@ a, a:visited {
 	text-decoration: none;
 }
 
-/* Icons: inline SVGs from Font Awesome (see guides/icons.md in the main site's repo). They take the
-   size of the surrounding text (font-size) and its colour. */
+/* Icons: inline SVGs from Font Awesome (see guides/icons.md in the main
+   site's repo). They take the size and colour of the surrounding text. */
 .fa {
 	display: inline-block;
 	width: auto;
