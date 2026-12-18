@@ -20,7 +20,8 @@ const outDir = join(siteDir, 'resume/assets/pdf/resume');
 mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ colorScheme: 'light' });
+// Letter width (8.5 in × 96 px), so measuring the page matches the printed layout
+const page = await browser.newPage({ colorScheme: 'light', viewport: { width: 816, height: 1056 } });
 let problems = 0;
 
 for (const scheme of schemes) {
@@ -31,6 +32,9 @@ for (const scheme of schemes) {
 		['400', '500', '600', '700', 'italic 400'].map(w => document.fonts.load(`${w} 10pt Inter`))
 	).then(() => document.fonts.ready));
 
+	// Keep Employment History on page 1, leaving out the oldest roles if needed
+	const left = await page.evaluate(() => (window.fitPrintHistory ? window.fitPrintHistory() : []));
+	if (left.length) console.log(`${scheme}: left out to fit page 1: ${left.join(', ')}`);
 	const pdf = await page.pdf({ format: 'Letter', printBackground: true, preferCSSPageSize: true });
 	const file = join(outDir, `michael-raiwet-resume-${scheme}.pdf`);
 	writeFileSync(file, pdf);

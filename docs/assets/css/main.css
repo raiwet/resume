@@ -4,7 +4,8 @@
    (one scheme per day). This file only uses its variables:
      --brand (darker logo colour), --brand-soft (lighter logo colour),
      --brand-soft-text, --brand-ink, --brand-soft-ink, --bg, --text
-   --resume-grey (below) is this page's line and bullet colour.
+   --resume-grey (below) is the pinned company line; --resume-bullet is the
+   colour of bullets, icons and the Download button.
 
    Contents
      1. Base
@@ -75,7 +76,8 @@
 
 html {
 	--icon-space: 25px;
-	--resume-grey: var(--brand);  /* bullets and the pinned company line: the darker logo colour */
+	--resume-grey: var(--brand);         /* the pinned company line: the darker logo colour */
+	--resume-bullet: var(--brand-soft);  /* bullets, icons and the Download button: the lighter logo colour */
 	--table-line: var(--text);    /* timeline grid lines: same colour as the headings */
 	overscroll-behavior-x: none;
 	-webkit-text-size-adjust: 100%;  /* stop iPhones enlarging text on their own */
@@ -231,7 +233,7 @@ sup {
 	align-items: center;
 	width: var(--icon-space);
 	padding: 10px;
-	color: var(--brand);
+	color: var(--resume-bullet);
 }
 
 .icon-heading-heading {
@@ -550,7 +552,7 @@ sup {
 	content: '\2022';
 	position: absolute;
 	left: 0.15rem;
-	color: var(--resume-grey);
+	color: var(--resume-bullet);
 }
 
 /* Inline lists: "a • b • c". Must come after .normal-list li. */
@@ -568,7 +570,13 @@ sup {
 .inline-list li:after {
 	content: '\00a0\2022';
 	margin: 0 0.4rem;
-	color: var(--resume-grey);
+	color: var(--resume-bullet);
+}
+
+/* Company names: the same space on both sides of each bullet, and a bit more */
+.company-row.inline-list li:after {
+	content: '\2022';
+	margin: 0 0.75em;
 }
 
 .inline-list li:last-child:after {
@@ -625,10 +633,10 @@ sup {
 	width: fit-content;  /* just wide enough for the icon and text */
 	margin: 0 20px 80px auto;
 	padding: 11px 28px 11px 22px;
-	border: 1px solid var(--brand);
+	border: 1px solid var(--resume-bullet);
 	border-radius: 50px;
-	background: var(--brand);
-	box-shadow: 0px 8px 15px color-mix(in srgb, var(--brand) 30%, transparent);
+	background: var(--resume-bullet);
+	box-shadow: 0px 8px 15px color-mix(in srgb, var(--resume-bullet) 35%, transparent);
 	opacity: 0;
 	transition: all 0.3s;
 	user-select: none;
@@ -966,19 +974,28 @@ a.footer {
 		height: 13pt;
 	}
 
-	/* On paper, roles at the same employer alternate between the darker and
-	   lighter logo colours (timeline boxes and job titles), so they can be
-	   told apart without hovering */
+	/* On paper, roles at the same employer alternate between the lighter logo
+	   colour (the usual one) and the darker one, in both the timeline boxes
+	   and the job titles, so they can be told apart without hovering */
 	.table-job {
-		background: var(--brand);
-	}
-
-	.table-job.role-alt {
 		background: var(--brand-soft);
 	}
 
-	.job-title-column.role-alt {
+	.table-job.role-alt {
+		background: var(--brand);
+	}
+
+	#job-history .job-title-column {
 		color: var(--brand-soft-text);
+	}
+
+	#job-history .job-title-column.role-alt {
+		color: var(--brand);
+	}
+
+	/* Older roles left out so Employment History fits on page 1 (resume.js) */
+	.print-dropped {
+		display: none !important;
 	}
 
 	/* Hairline grid lines */
@@ -1030,17 +1047,23 @@ a.footer {
 
 	.normal-list > ul > li::before {
 		left: 0;
-		color: var(--brand);
+		color: var(--resume-bullet);
 	}
 
 	.inline-list li:after {
 		margin: 0 0.25em;
-		color: var(--brand);
+		color: var(--resume-bullet);
+	}
+
+	.company-row.inline-list li:after {
+		margin: 0 0.75em;
 	}
 
 	/* Page 2 */
-	/* Education moves to page 2 as a whole block rather than splitting */
+	/* Page 2 always starts with Education, so Employment History is only ever
+	   on page 1 */
 	#education-history {
+		break-before: page;
 		break-inside: avoid;
 	}
 
@@ -1072,6 +1095,6 @@ a.footer {
 		display: block;
 		margin-top: 4pt;
 		font-style: italic;
-		color: rgba(0, 0, 0, 0.55);
+		color: var(--brand);
 	}
 }

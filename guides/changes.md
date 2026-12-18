@@ -1,5 +1,20 @@
 # Cleanup notes: raiwet.ca/resume
 
+
+## December 17, 2026: colours, spacing and page fitting
+- Icons, bullets and the Download button are now the lighter logo colour,
+  on the website and the PDF. Job titles stay the darker one on the website.
+- On the PDF, the usual job title and timeline box colour is now the lighter
+  logo colour, with the darker one for alternating roles.
+- Company names: more space around the bullets between them, the same on
+  both sides.
+- Employment History now stays on page 1 of the PDF: the oldest printed
+  roles are left out when newer ones wouldn't fit (see guides/resume.md).
+  Page 2 always starts with Education.
+- The note at the end of the PDF now reads "Please visit
+  https://raiwet.ca/resume…", in the darker logo colour.
+- Removed the student number from the PSCI 390AH paper's title page (taken
+  out of the file, not just covered).
 ## December 17, 2026 cleanup
 - Deleted the five old resume PDFs (2022–2025 and the undated one). Nothing
   linked to them, but they were still public, with your phone number and

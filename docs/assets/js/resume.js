@@ -428,7 +428,7 @@ const sections = [
 		title: "References",
 		icon: "thumbs-up",
 		style: "text",
-		printNote: "Please visit raiwet.ca/resume to view my complete employment history and download example university reports, posters, presentations, etc.",
+		printNote: "Please visit https://raiwet.ca/resume to view my complete employment history and download example university reports, posters, presentations, etc.",
 		items: [
 			"References are available upon request.",
 		],
@@ -541,6 +541,15 @@ const selectedWorks = [
 	const highlight = name => esc(name).replace(/\[(.+?)\]/, '<span class="job-hover-accent-color">$1</span>');
 	const code = name => (name.match(/\[(.+?)\]/) || [])[1];
 	const quarter = q => Number(q.slice(0, 4)) * 4 + Number(q.slice(5)) - 1;
+	// A role's "when" entries split into company letters and quarters
+	const whenParts = (entry, job) => {
+		const parts = entry.trim().split(/\s+/);
+		const range = parts.pop();
+		const [from, to = from] = range.split('-');
+		return { letters: parts[0] || code(job.companies[0]), from, to };
+	};
+	const roleEnd = role => Math.max(...role.when.map(w => quarter(whenParts(w, { companies: [''] }).to)));
+	const roleCodes = (role, job) => [...new Set(role.when.map(w => whenParts(w, job).letters))];
 
 	const bulletList = bullets => '<ul>' + bullets.map(b => Array.isArray(b)
 		? `<li><div class="inline-list"><ul>${b.map(p => `<li>${esc(p)}</li>`).join(' ')}</ul></div></li>`
@@ -551,10 +560,10 @@ const selectedWorks = [
 	if (history) {
 		history.insertAdjacentHTML('beforeend', jobs.map(job => {
 			const names = job.companies.length > 1
-				? `<div class="company-row inline-list"><ul>${job.companies.map(c => `<li class="hover-area">${highlight(c)}</li>`).join('')}</ul></div>`
+				? `<div class="company-row inline-list"><ul>${job.companies.map(c => `<li class="hover-area" data-code="${esc(code(c))}">${highlight(c)}</li>`).join('')}</ul></div>`
 				: `<div class="company-row"><div class="hover-area">${highlight(job.companies[0])}</div></div>`;
 			const roles = job.roles.map((role, i) => `
-				<div class="job-row" id="${job.id}-${i + 1}">
+				<div class="job-row" id="${job.id}-${i + 1}" data-end="${roleEnd(role)}" data-codes="${esc(roleCodes(role, job).join(' '))}">
 					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}"><span class="role-title">${esc(role.title)}</span></div>
 					<div class="job-description-column normal-list">${bulletList(role.bullets)}</div>
 				</div>`).join('');
@@ -620,6 +629,39 @@ const selectedWorks = [
 			</div>`).join(''));
 	}
 
+	// PDF only: Employment History stays on page 1. If the last printed job
+	// doesn't fit, the oldest printed role (by its most recent date) is left
+	// out, and so on until it fits. A company whose roles are all left out goes
+	// too, and a shared company line drops names only those roles used. Jobs
+	// with print: false (like construction) never take part, so they can't push
+	// anything out. .github/scripts/make-pdfs.mjs calls this while laying the
+	// page out for print; it returns the titles it left out.
+	window.fitPrintHistory = () => {
+		const left = [];
+		if (!history) return left;
+		const container = document.querySelector('.container');
+		const pageBottom = 11 * 96 - parseFloat(getComputedStyle(container).paddingBottom);  // Letter, 96 px per inch
+		const printed = () => [...history.querySelectorAll('.job-item:not(.no-print):not(.print-dropped)')];
+		const bottom = el => el.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(el).marginBottom);
+		for (;;) {
+			const items = printed();
+			if (!items.length || bottom(items[items.length - 1]) <= pageBottom) break;
+			const roles = items.flatMap(item => [...item.querySelectorAll('.job-row:not(.print-dropped)')]);
+			if (roles.length <= 1) break;  // even the newest role doesn't fit: leave it to the 2-page check
+			const oldest = roles.reduce((a, b) => Number(b.dataset.end) <= Number(a.dataset.end) ? b : a);
+			oldest.classList.add('print-dropped');
+			left.push(oldest.querySelector('.role-title').textContent);
+			const item = oldest.closest('.job-item');
+			const kept = [...item.querySelectorAll('.job-row:not(.print-dropped)')];
+			if (!kept.length) item.classList.add('print-dropped');
+			else {
+				const used = new Set(kept.flatMap(r => r.dataset.codes.split(' ')));
+				item.querySelectorAll('.company-row li[data-code]').forEach(li => { if (!used.has(li.dataset.code)) li.remove(); });
+			}
+		}
+		return left;
+	};
+
 	// Timeline
 	const grid = document.getElementById('timeline-grid');
 	const headings = document.getElementById('timeline-headings');
@@ -630,10 +672,7 @@ const selectedWorks = [
 	for (const job of jobs) {
 		job.roles.forEach((role, i) => {
 			for (const entry of role.when) {
-				const parts = entry.trim().split(/\s+/);
-				const range = parts.pop();
-				const letters = parts[0] || code(job.companies[0]);
-				const [from, to = from] = range.split('-');
+				const { letters, from, to } = whenParts(entry, job);
 				lastYear = Math.max(lastYear, Number(to.slice(0, 4)));
 				for (let n = quarter(from); n <= quarter(to); n++) {
 					filled[job.industry + n] = `<a href="#${job.id}-${i + 1}" class="table-job${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}">${esc(letters)}</a>`;

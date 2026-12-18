@@ -140,6 +140,27 @@ What's on the PDF:
 - Phone and street address aren't on the page. For applications, add them in
   your email or cover letter.
 
+## How the PDF fits its pages
+
+- **Page 1** is the timeline and Employment History; **page 2** always starts
+  with Education.
+- Employment History never spills onto page 2. If the newest jobs don't all
+  fit, the PDF build leaves out the oldest printed roles (by each role's most
+  recent date) until they do: for example, Junior Geologist (to 2021) goes
+  before Hemphill (2022). A company whose roles are all left out goes too, and
+  a shared company line like "Axiom • Terra • SSR" drops the names only those
+  roles used. The website always shows everything.
+- Only jobs with `print: true` take part, so construction and other
+  `print: false` work never pushes anything out.
+- The GitHub run lists anything it left out, e.g. "lagoon: left out to fit
+  page 1: Junior Geologist".
+
+## Colours on the PDF
+
+Job titles and the timeline boxes take turns: the lighter logo colour for a
+company's first role, the darker one for the next, and so on. Icons and
+bullets are the lighter logo colour; the note at the end is the darker one.
+
 ## If the PDF ever runs to 3 pages
 
 The layout is tested to fit 2 pages with room to spare. As the resume grows,
