@@ -629,28 +629,20 @@ const selectedWorks = [
 			</div>`).join(''));
 	}
 
-	// PDF only: Employment History stays on page 1. If the last printed job
-	// doesn't fit, the oldest printed role (by its most recent date) is left
-	// out, and so on until it fits. A company whose roles are all left out goes
-	// too, and a shared company line drops names only those roles used. Jobs
-	// with print: false (like construction) never take part, so they can't push
-	// anything out. .github/scripts/make-pdfs.mjs calls this while laying the
-	// page out for print; it returns the titles it left out.
-	window.fitPrintHistory = () => {
-		const left = [];
-		if (!history) return left;
-		const container = document.querySelector('.container');
-		const pageBottom = 11 * 96 - parseFloat(getComputedStyle(container).paddingBottom);  // Letter, 96 px per inch
-		const printed = () => [...history.querySelectorAll('.job-item:not(.no-print):not(.print-dropped)')];
-		const bottom = el => el.getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(el).marginBottom);
-		for (;;) {
-			const items = printed();
-			if (!items.length || bottom(items[items.length - 1]) <= pageBottom) break;
-			const roles = items.flatMap(item => [...item.querySelectorAll('.job-row:not(.print-dropped)')]);
-			if (roles.length <= 1) break;  // even the newest role doesn't fit: leave it to the 2-page check
+	// PDF only: Employment History stays on page 1. The PDF script
+	// (.github/scripts/make-pdfs.mjs) makes a test print of just page 1's
+	// content (printFit.test), and while it runs over one page, leaves out the
+	// oldest printed role by its most recent date (printFit.dropOldest). A
+	// company whose roles are all left out goes too, and a shared company line
+	// drops names only those roles used. Jobs with print: false (like
+	// construction) never take part, so they can't push anything out.
+	window.printFit = {
+		test: on => document.documentElement.classList.toggle('print-fit-test', on),
+		dropOldest: () => {
+			const roles = [...history.querySelectorAll('.job-item:not(.no-print):not(.print-dropped) .job-row:not(.print-dropped)')];
+			if (roles.length <= 1) return null;  // even the newest role doesn't fit: leave it to the 2-page check
 			const oldest = roles.reduce((a, b) => Number(b.dataset.end) <= Number(a.dataset.end) ? b : a);
 			oldest.classList.add('print-dropped');
-			left.push(oldest.querySelector('.role-title').textContent);
 			const item = oldest.closest('.job-item');
 			const kept = [...item.querySelectorAll('.job-row:not(.print-dropped)')];
 			if (!kept.length) item.classList.add('print-dropped');
@@ -658,8 +650,8 @@ const selectedWorks = [
 				const used = new Set(kept.flatMap(r => r.dataset.codes.split(' ')));
 				item.querySelectorAll('.company-row li[data-code]').forEach(li => { if (!used.has(li.dataset.code)) li.remove(); });
 			}
-		}
-		return left;
+			return oldest.querySelector('.role-title').textContent;
+		},
 	};
 
 	// Timeline

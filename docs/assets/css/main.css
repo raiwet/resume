@@ -998,6 +998,12 @@ a.footer {
 		display: none !important;
 	}
 
+	/* The PDF script's test print of page 1's content only */
+	.print-fit-test #education-history,
+	.print-fit-test .column-section {
+		display: none !important;
+	}
+
 	/* Hairline grid lines */
 	.timeline-headings-item, .div-table-row, .row-year, .row-cell div, .row-cell a {
 		border-width: 0.15px;

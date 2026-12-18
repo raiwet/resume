@@ -145,8 +145,8 @@ What's on the PDF:
 - **Page 1** is the timeline and Employment History; **page 2** always starts
   with Education.
 - Employment History never spills onto page 2. If the newest jobs don't all
-  fit, the PDF build leaves out the oldest printed roles (by each role's most
-  recent date) until they do: for example, Junior Geologist (to 2021) goes
+  fit, the PDF build test-prints page 1 and leaves out the oldest printed
+  roles (by each role's most recent date) until they do: for example, Junior Geologist (to 2021) goes
   before Hemphill (2022). A company whose roles are all left out goes too, and
   a shared company line like "Axiom • Terra • SSR" drops the names only those
   roles used. The website always shows everything.
