@@ -33,18 +33,6 @@ for (const scheme of schemes) {
 		['400', '500', '600', '700', 'italic 400'].map(w => document.fonts.load(`${w} 10pt Inter`))
 	).then(() => document.fonts.ready));
 
-	// Keep Employment History on page 1: test-print only page 1's content, and
-	// while it runs over one page, leave out the oldest printed role (resume.js)
-	const left = [];
-	await page.evaluate(() => window.printFit && window.printFit.test(true));
-	while (pageCount(await page.pdf(pdfOptions)) > 1) {
-		const title = await page.evaluate(() => (window.printFit ? window.printFit.dropOldest() : null));
-		if (!title) break;
-		left.push(title);
-	}
-	await page.evaluate(() => window.printFit && window.printFit.test(false));
-	if (left.length) console.log(`${scheme}: left out to fit page 1: ${left.join(', ')}`);
-
 	const pdf = await page.pdf(pdfOptions);
 	const file = join(outDir, `michael-raiwet-resume-${scheme}.pdf`);
 	writeFileSync(file, pdf);

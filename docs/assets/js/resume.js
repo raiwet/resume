@@ -548,8 +548,6 @@ const selectedWorks = [
 		const [from, to = from] = range.split('-');
 		return { letters: parts[0] || code(job.companies[0]), from, to };
 	};
-	const roleEnd = role => Math.max(...role.when.map(w => quarter(whenParts(w, { companies: [''] }).to)));
-	const roleCodes = (role, job) => [...new Set(role.when.map(w => whenParts(w, job).letters))];
 
 	const bulletList = bullets => '<ul>' + bullets.map(b => Array.isArray(b)
 		? `<li><div class="inline-list"><ul>${b.map(p => `<li>${esc(p)}</li>`).join(' ')}</ul></div></li>`
@@ -560,10 +558,10 @@ const selectedWorks = [
 	if (history) {
 		history.insertAdjacentHTML('beforeend', jobs.map(job => {
 			const names = job.companies.length > 1
-				? `<div class="company-row inline-list"><ul>${job.companies.map(c => `<li class="hover-area" data-code="${esc(code(c))}">${highlight(c)}</li>`).join('')}</ul></div>`
+				? `<div class="company-row inline-list"><ul>${job.companies.map(c => `<li class="hover-area">${highlight(c)}</li>`).join('')}</ul></div>`
 				: `<div class="company-row"><div class="hover-area">${highlight(job.companies[0])}</div></div>`;
 			const roles = job.roles.map((role, i) => `
-				<div class="job-row" id="${job.id}-${i + 1}" data-end="${roleEnd(role)}" data-codes="${esc(roleCodes(role, job).join(' '))}">
+				<div class="job-row" id="${job.id}-${i + 1}">
 					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}"><span class="role-title">${esc(role.title)}</span></div>
 					<div class="job-description-column normal-list">${bulletList(role.bullets)}</div>
 				</div>`).join('');
@@ -628,31 +626,6 @@ const selectedWorks = [
 				<div class="selected-works-item-summary">${String(w.summary).trim().split(/\n\s*\n/).map(par => `<p>${esc(par.trim())}</p>`).join('')}</div>
 			</div>`).join(''));
 	}
-
-	// PDF only: Employment History stays on page 1. The PDF script
-	// (.github/scripts/make-pdfs.mjs) makes a test print of just page 1's
-	// content (printFit.test), and while it runs over one page, leaves out the
-	// oldest printed role by its most recent date (printFit.dropOldest). A
-	// company whose roles are all left out goes too, and a shared company line
-	// drops names only those roles used. Jobs with print: false (like
-	// construction) never take part, so they can't push anything out.
-	window.printFit = {
-		test: on => document.documentElement.classList.toggle('print-fit-test', on),
-		dropOldest: () => {
-			const roles = [...history.querySelectorAll('.job-item:not(.no-print):not(.print-dropped) .job-row:not(.print-dropped)')];
-			if (roles.length <= 1) return null;  // even the newest role doesn't fit: leave it to the 2-page check
-			const oldest = roles.reduce((a, b) => Number(b.dataset.end) <= Number(a.dataset.end) ? b : a);
-			oldest.classList.add('print-dropped');
-			const item = oldest.closest('.job-item');
-			const kept = [...item.querySelectorAll('.job-row:not(.print-dropped)')];
-			if (!kept.length) item.classList.add('print-dropped');
-			else {
-				const used = new Set(kept.flatMap(r => r.dataset.codes.split(' ')));
-				item.querySelectorAll('.company-row li[data-code]').forEach(li => { if (!used.has(li.dataset.code)) li.remove(); });
-			}
-			return oldest.querySelector('.role-title').textContent;
-		},
-	};
 
 	// Timeline
 	const grid = document.getElementById('timeline-grid');

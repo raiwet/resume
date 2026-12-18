@@ -142,18 +142,9 @@ What's on the PDF:
 
 ## How the PDF fits its pages
 
-- **Page 1** is the timeline and Employment History; **page 2** always starts
-  with Education.
-- Employment History never spills onto page 2. If the newest jobs don't all
-  fit, the PDF build test-prints page 1 and leaves out the oldest printed
-  roles (by each role's most recent date) until they do: for example, Junior Geologist (to 2021) goes
-  before Hemphill (2022). A company whose roles are all left out goes too, and
-  a shared company line like "Axiom • Terra • SSR" drops the names only those
-  roles used. The website always shows everything.
-- Only jobs with `print: true` take part, so construction and other
-  `print: false` work never pushes anything out.
-- The GitHub run lists anything it left out, e.g. "lagoon: left out to fit
-  page 1: Junior Geologist".
+Page 1 starts with the timeline and Employment History. When the jobs don't
+all fit on page 1, the rest continue on page 2, followed by Education and the
+other sections. A job is never split between pages.
 
 ## Colours on the PDF
 

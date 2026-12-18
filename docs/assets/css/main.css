@@ -993,17 +993,6 @@ a.footer {
 		color: var(--brand);
 	}
 
-	/* Older roles left out so Employment History fits on page 1 (resume.js) */
-	.print-dropped {
-		display: none !important;
-	}
-
-	/* The PDF script's test print of page 1's content only */
-	.print-fit-test #education-history,
-	.print-fit-test .column-section {
-		display: none !important;
-	}
-
 	/* Hairline grid lines */
 	.timeline-headings-item, .div-table-row, .row-year, .row-cell div, .row-cell a {
 		border-width: 0.15px;
@@ -1066,10 +1055,8 @@ a.footer {
 	}
 
 	/* Page 2 */
-	/* Page 2 always starts with Education, so Employment History is only ever
-	   on page 1 */
+	/* Education moves to page 2 as a whole block rather than splitting */
 	#education-history {
-		break-before: page;
 		break-inside: avoid;
 	}
 

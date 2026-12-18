@@ -8,9 +8,9 @@
   logo colour, with the darker one for alternating roles.
 - Company names: more space around the bullets between them, the same on
   both sides.
-- Employment History now stays on page 1 of the PDF: the oldest printed
-  roles are left out when newer ones wouldn't fit (see guides/resume.md).
-  Page 2 always starts with Education.
+- Tried keeping Employment History on page 1 by leaving out older roles,
+  then decided against it: jobs simply continue on page 2 when needed,
+  rather than squeezing or dropping anything.
 - The note at the end of the PDF now reads "Please visit
   https://raiwet.ca/resume…", in the darker logo colour.
 - Removed the student number from the PSCI 390AH paper's title page (taken
