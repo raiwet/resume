@@ -135,19 +135,11 @@ const jobs = [
 		roles: [
 			{
 				title: "Construction Worker",
-				dates: "Mar 2023 – May 2023, Jun 2016 – May 2017",
-				when: ["Pr 2016Q2-2017Q2", "Pr 2023Q1-2023Q2"],
+				dates: "Mar 2023 – May 2023, Jun 2016 – May 2017, May 2015 – Aug 2015, 2009 (Sunrise)",
+				when: ["Su 2009Q2-2009Q3", "Pr 2015Q2-2015Q3", "Pr 2016Q2-2017Q2", "Pr 2023Q1-2023Q2"],
 				bullets: [
 					"Helped the contractor finish projects on time and on budget",
 					"Projects included building a house in Stoughton, SK and a 74' × 50' shop in Wolseley, SK, and replacing the siding and windows on a home in Lampman, SK",
-				],
-			},
-			{
-				title: "Labourer",
-				dates: "May 2015 – Aug 2015 (Prairie Storm), 2009 (Sunrise)",
-				when: ["Su 2009Q2-2009Q3", "Pr 2015Q2-2015Q3"],
-				bullets: [
-					"Helped the contractor finish projects on time and on budget",
 				],
 			},
 		],
