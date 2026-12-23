@@ -76,7 +76,7 @@ const jobs = [
 					[
 						"Contributed to land use planning with other ministries",
 						"prepared the Survey's responses on Treaty Land Entitlement",
-						"wrote an extended abstract and presented at a mineral potential assessment workshop hosted by the British Columbia Geological Survey",
+						"wrote an extended abstract and presented at a mineral potential assessment workshop hosted by the BC Geological Survey",
 						"administered the TMEI",
 					],
 				],
@@ -89,7 +89,7 @@ const jobs = [
 					[
 						"Reviewed mineral assessment reports submitted by industry and worked with submitters to fix deficiencies",
 						"answered questions from industry and the public",
-						"built several tools that cut review time by hours or even days per report, depending on its complexity",
+						"built several tools that cut review time by hours or even days per report",
 						"administered the TMEI",
 					],
 				],
@@ -221,7 +221,7 @@ const jobs = [
 					"Started with shorter stints in fall 2016 and summer 2017",
 					[
 						"Core-teched, logged and sampled core, tracked drill holes, lined up drills, marked and surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
-						"converted the 2018 Microsoft Access drilling databases to a new standard format for MX Deposit",
+						"converted the 2018 Access drilling databases to a new format for MX Deposit",
 					],
 					[
 						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",

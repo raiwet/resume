@@ -519,6 +519,7 @@ sup {
 }
 
 .role-dates {
+	display: inline-block;  /* on a phone, wraps as a whole */
 	color: var(--text);
 	font-weight: 400;
 }
