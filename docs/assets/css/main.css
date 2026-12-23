@@ -247,6 +247,11 @@ sup {
 	font-size: 1.25rem;
 }
 
+/* Every icon takes up the same width, so the words beside them line up */
+.header .icon svg {
+	width: 1em;
+}
+
 .header .icon-heading-heading {
 	font-size: 0.9rem;
 }
@@ -747,8 +752,11 @@ a.footer {
 		margin-bottom: 20px;
 	}
 
+	.logo h1 {
+		text-align: center;
+	}
+
 	.contact-section {
-		flex-wrap: wrap;
 		justify-content: center;
 		gap: 0 1.5rem;
 		width: 100%;
@@ -767,14 +775,19 @@ a.footer {
 	}
 }
 
-/* Narrow phones: all the contact details in one centred column, so their
-   icons line up */
-@media only screen and (max-width: 480px) {
+/* Narrower phones: tighter spacing, so the contact details stay in two
+   columns side by side */
+@media only screen and (max-width: 420px) {
 	.contact-section {
-		flex-direction: column;
-		flex-wrap: nowrap;
-		width: fit-content;
-		margin: 0 auto;
+		gap: 0 0.5rem;
+	}
+
+	.header .icon, .header .icon-heading-heading {
+		padding: 10px 5px;
+	}
+
+	.header .icon-heading-heading {
+		font-size: 0.85rem;
 	}
 }
 
