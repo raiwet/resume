@@ -767,6 +767,17 @@ a.footer {
 	}
 }
 
+/* Narrow phones: all the contact details in one centred column, so their
+   icons line up */
+@media only screen and (max-width: 480px) {
+	.contact-section {
+		flex-direction: column;
+		flex-wrap: nowrap;
+		width: fit-content;
+		margin: 0 auto;
+	}
+}
+
 
 /* ── 11. Dark mode (colours come from schemes.css) ── */
 

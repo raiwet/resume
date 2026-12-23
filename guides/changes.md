@@ -8,6 +8,8 @@
 - On paper, a company, its job title and its experience are never split
   between pages.
 - The PDF shrinks slightly rather than ever running to 3 pages.
+- The logo and name line up with the left edge of the content (still centred on
+  phones, where the contact icons now line up too).
 - Education looks the same as the jobs.
 - Job titles and dates match LinkedIn.
 - Any bullet or phrase can be left off the PDF with `print: false`; seven are.
