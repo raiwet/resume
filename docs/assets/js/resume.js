@@ -41,7 +41,7 @@ const industries = [
 ];
 
 // The timeline shows every year from firstYear to now.
-const firstYear = 2002;
+const firstYear = 2003;
 
 const jobs = [
 	{
@@ -75,7 +75,7 @@ const jobs = [
 					[
 						"Contributed to land use planning with other ministries",
 						"prepared the Survey's responses on Treaty Land Entitlement",
-						"wrote an extended abstract and presented at a mineral potential assessment workshop hosted by the BC Geological Survey",
+						"wrote an extended abstract and presented at a mineral potential workshop hosted by the BC Geological Survey",
 						"administered the TMEI",
 					],
 				],
@@ -118,11 +118,11 @@ const jobs = [
 				],
 			},
 			{
-				title: "Intermediate Geologist",
+				title: "Exploration Geologist",
 				dates: "Jul 2021 – Sep 2021",
 				when: ["2021Q3"],
 				bullets: [
-					"Logged and sampled core, and wrote hole summaries and daily reports",
+					"Logged and sampled core, prepared sample shipments for geochemical analysis, and wrote hole summaries and daily reports",
 				],
 			},
 		],
@@ -197,11 +197,11 @@ const jobs = [
 		companies: ["[Te]rra Modelling Services Inc."],
 		roles: [
 			{
-				title: "Intermediate Geologist",
+				title: "Exploration Geologist",
 				dates: "Sep 2021 – Dec 2021",
 				when: ["2021Q4"],
 				bullets: [
-					"Logged and sampled core, and wrote hole summaries and daily reports",
+					"Logged and sampled core, prepared sample shipments for geochemical analysis, and wrote hole summaries and daily reports",
 				],
 			},
 		],
@@ -213,11 +213,10 @@ const jobs = [
 		companies: ["[SS]R Mining Inc."],
 		roles: [
 			{
-				title: "Junior to Intermediate Geologist",
+				title: "Exploration Geologist",
 				dates: "Jan 2018 – Jun 2021",
-				when: ["2016Q3", "2017Q2-2017Q3", "2018Q1-2021Q2"],
+				when: ["2018Q1-2021Q2"],
 				bullets: [
-					"Started with shorter stints in fall 2016 and summer 2017",
 					[
 						"Core-teched, logged and sampled core, tracked drill holes, lined up drills, marked and surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
 						"converted the 2018 Access drilling databases to a new format for MX Deposit",
@@ -228,9 +227,17 @@ const jobs = [
 					],
 					[
 						"Supervised more than a dozen summer students at the 2019 Lizard Lake camp, as well as co-workers and drilling contractors",
-						"gave orientations and taught courses to new employees and contractors",
-						"co-wrote and edited the 2020 Fisher Closure Report and 2021 Fisher Camp Emergency Response Plan",
+						"trained new staff and contractors",
+						"co-wrote and edited the 2020 Fisher Closure Report and 2021 Emergency Response Plan",
 					],
+				],
+			},
+			{
+				title: "Junior Geologist",
+				dates: "Jun 2017 – Sep 2017, Sep 2016 – Oct 2016",
+				when: ["2016Q3", "2017Q2-2017Q3"],
+				bullets: [
+					"Worked on the summer 2017 and fall 2016 exploration programs",
 				],
 			},
 		],
@@ -243,9 +250,10 @@ const jobs = [
 		roles: [
 			{
 				title: "Floorhand",
-				dates: "Seasonal, 2007 – 2018",
+				dates: "May 2007 – Jan 2018 (on and off)",
 				when: ["Ad 2007Q2-2009Q1", "Ad 2009Q3-2009Q4", "Ad 2010Q2-2010Q3", "Ad 2011Q2", "Ad 2012Q2-2012Q3", "Ad 2013Q2-2013Q3", "Al 2014Q2-2014Q3", "Al 2017Q3", "St 2017Q4", "Al 2018Q1"],
 				bullets: [
+					"Worked on rigs before university, every summer but one during it, and again in late 2017",
 					"Did much of the physical work of drilling a well, and kept the rig clean and organized",
 				],
 			},
@@ -271,6 +279,7 @@ const jobs = [
 		roles: [
 			{
 				title: "Deli Clerk",
+				dates: "Mar 2016 – Jun 2016",
 				when: ["Fo 2016Q1-2016Q2"],
 				bullets: [
 					"Served customers, managed inventory, and kept the deli organized",
@@ -278,7 +287,8 @@ const jobs = [
 			},
 			{
 				title: "Cashier",
-				when: ["Fa 2002Q2-2006Q3"],
+				dates: "Jul 2003 – Aug 2006",
+				when: ["Fa 2003Q3-2006Q3"],
 				bullets: [
 					[
 						"Worked part-time throughout high school",
@@ -296,6 +306,7 @@ const jobs = [
 		roles: [
 			{
 				title: "Driver",
+				dates: "Oct 2006 – Feb 2007",
 				when: ["2006Q4-2007Q1"],
 				bullets: [
 					"Drove a tandem wireline truck to location, assembled wireline tools, and managed the wireline spool",

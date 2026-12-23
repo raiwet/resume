@@ -6,6 +6,7 @@
   PDF. The timeline is now on the website only.
 - Axiom, Terra and SSR each have their own heading instead of sharing one.
 - Education looks the same as the jobs.
+- Job titles and dates match LinkedIn.
 - Removed the code that drew the timeline on the PDF.
 
 ## December 23, 2026: wording and certificates
