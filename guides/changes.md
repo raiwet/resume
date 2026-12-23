@@ -7,6 +7,9 @@
 - Axiom, Terra and SSR each have their own heading instead of sharing one.
 - Education looks the same as the jobs.
 - Job titles and dates match LinkedIn.
+- Any bullet or phrase can be left off the PDF with `print: false`; ten are.
+- The bullet before the dates matches the ones between company names, and the
+  dates are the same colour as the line under a Selected Works title.
 - Removed the code that drew the timeline on the PDF.
 
 ## December 23, 2026: wording and certificates

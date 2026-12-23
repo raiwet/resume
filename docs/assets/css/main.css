@@ -508,8 +508,14 @@ sup {
 
 .role-dates {
 	display: inline-block;  /* on a phone, wraps as a whole */
-	color: var(--text);
+	color: var(--brand-soft-text);  /* same as the line under a Selected Works title */
 	font-weight: 400;
+}
+
+/* The bullet before the dates: same colour and space as between companies */
+.role-dot {
+	margin: 0 0.75em;
+	color: var(--resume-bullet);
 }
 
 /* Clicking a timeline box jumps to that job title, landing just below the
@@ -985,6 +991,17 @@ a.footer {
 
 	.company-row.inline-list li:after {
 		margin: 0 0.75em;
+	}
+
+	/* Company names are slightly bigger on paper; this matches their gap */
+	.role-dot {
+		margin: 0 0.82em;
+	}
+
+	/* No • after the last phrase that prints, when later ones are left off */
+	.inline-list li:not(:has(~ li:not(.no-print))):after {
+		content: '';
+		margin: 0;
 	}
 
 	/* Page 2 */

@@ -25,6 +25,9 @@
 //              "SS 2018Q1-2021Q2"
 //     bullets  each line is one bullet point. To run several phrases
 //              together with • between them, put them in [ square brackets ].
+//              To keep a bullet or phrase on the website but off the PDF,
+//              write it as { text: "Ran the pump", print: false }
+//              (not the first phrase of a group: it has the capital letter).
 //
 // Text in "quotes" can contain any characters except a plain " (use ” instead).
 // Every entry ends with a comma.
@@ -63,7 +66,7 @@ const jobs = [
 						"Administer the Targeted Mineral Exploration Incentive (TMEI)",
 						"check that the work and expenses submitted are eligible and accurate",
 						"give senior management program updates, statistics and forecasts",
-						"work with applicants and the Ministry of Finance to keep business and payment details current so grants aren't held up",
+						{ text: "work with applicants and the Ministry of Finance to keep business and payment details current so grants aren't held up", print: false },
 					],
 				],
 			},
@@ -76,7 +79,7 @@ const jobs = [
 						"Contributed to land use planning with other ministries",
 						"prepared the Survey's responses on Treaty Land Entitlement",
 						"wrote an extended abstract and presented at a mineral potential workshop hosted by the BC Geological Survey",
-						"administered the TMEI",
+						{ text: "administered the TMEI", print: false },
 					],
 				],
 			},
@@ -89,7 +92,7 @@ const jobs = [
 						"Reviewed mineral assessment reports submitted by industry and worked with submitters to fix deficiencies",
 						"answered questions from industry and the public",
 						"built several tools that cut review time by hours or even days per report",
-						"administered the TMEI",
+						{ text: "administered the TMEI", print: false },
 					],
 				],
 			},
@@ -108,12 +111,12 @@ const jobs = [
 				bullets: [
 					[
 						"Logged and sampled core, tracked drill holes, lined up drills, surveyed collars, and wrote hole summaries and daily reports",
-						"wrote logistics reports for two phases of the 2023 drill program",
+						{ text: "wrote logistics reports for two phases of the 2023 drill program", print: false },
 					],
 					[
 						"Built and maintained the Leapfrog project and QGIS database",
 						"compiled, reviewed and analyzed geochemical data",
-						"reviewed and summarized historical assessment reports",
+						{ text: "reviewed and summarized historical assessment reports", print: false },
 					],
 				],
 			},
@@ -157,7 +160,7 @@ const jobs = [
 				bullets: [
 					[
 						"Logged sonic drill core for the 2023 winter drill program and prepared it for lab analysis",
-						"followed a set system to keep quality control issues to a minimum",
+						{ text: "followed a set system to keep quality control issues to a minimum", print: false },
 						"kept up with a sonic rig, which drills core faster than it can be logged and prepared for shipping",
 					],
 					[
@@ -220,11 +223,11 @@ const jobs = [
 				bullets: [
 					[
 						"Core-teched, logged and sampled core, tracked drill holes, lined up drills, marked and surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
-						"converted the 2018 Access drilling databases to a new format for MX Deposit",
+						{ text: "converted the 2018 Access drilling databases to a new format for MX Deposit", print: false },
 					],
 					[
 						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",
-						"travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather",
+						{ text: "travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather", print: false },
 					],
 					[
 						"Supervised more than a dozen summer students at the 2019 Lizard Lake camp, as well as co-workers and drilling contractors",
@@ -238,7 +241,7 @@ const jobs = [
 				dates: "Jun 2017 – Sep 2017, Sep 2016 – Oct 2016",
 				when: ["2016Q3", "2017Q2-2017Q3"],
 				bullets: [
-					"Worked on the summer 2017 and fall 2016 exploration programs",
+					{ text: "Worked on the summer 2017 and fall 2016 exploration programs", print: false },
 				],
 			},
 		],
@@ -264,9 +267,9 @@ const jobs = [
 				when: ["Ad 2011Q3-2011Q4"],
 				bullets: [
 					[
-						"Helped the crew with routine tasks",
-						"ran a front-end loader",
+						"Ran a front-end loader",
 						"maintained equipment",
+						{ text: "helped the crew with routine tasks", print: false },
 					],
 				],
 			},
@@ -595,9 +598,16 @@ const selectedWorks = [
 		return { letters: parts[0] || code(job.companies[0]), from, to };
 	};
 
-	const bulletList = bullets => '<ul>' + bullets.map(b => Array.isArray(b)
-		? `<li><div class="inline-list"><ul>${b.map(p => `<li>${esc(p)}</li>`).join(' ')}</ul></div></li>`
-		: `<li>${esc(b)}</li>`).join('') + '</ul>';
+	// A bullet is "text" or { text: "…", print: false }; a list is several run together
+	const bulletText = b => esc(b.text || b);
+	const hidden = b => Array.isArray(b) ? b.every(hidden) : b.print === false;
+	const li = (b, inside) => `<li${hidden(b) ? ' class="no-print"' : ''}>${inside}</li>`;
+	const bulletList = bullets => '<ul>' + bullets.map(b => li(b, Array.isArray(b)
+		? `<div class="inline-list"><ul>${b.map(p => li(p, bulletText(p))).join(' ')}</ul></div>`
+		: bulletText(b))).join('') + '</ul>';
+	// A job title or degree, then its dates
+	const titleLine = (title, dates) => `<span class="role-title">${esc(title)}</span>`
+		+ (dates ? `<span class="role-dot">•</span><span class="role-dates">${esc(dates)}</span>` : '');
 
 	// Job history
 	const history = document.getElementById('job-history');
@@ -608,7 +618,7 @@ const selectedWorks = [
 				: `<div class="company-row"><div class="hover-area">${highlight(job.companies[0])}</div></div>`;
 			const roles = job.roles.map((role, i) => `
 				<div class="job-row" id="${job.id}-${i + 1}">
-					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}"><span class="role-title">${esc(role.title)}</span>${role.dates ? ` <span class="role-dates">• ${esc(role.dates)}</span>` : ''}</div>
+					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}">${titleLine(role.title, role.dates)}</div>
 					<div class="job-description-column normal-list">${bulletList(role.bullets)}</div>
 				</div>`).join('');
 			return `<div class="job-item${job.print ? '' : ' no-print'}" id="${job.id}">${names}${roles}</div>`;
@@ -622,7 +632,7 @@ const selectedWorks = [
 			<div class="job-item${e.print ? '' : ' no-print'}">
 				<div class="company-row">${esc(e.school)}</div>
 				<div class="job-row">
-					<div class="job-title-column job-color"><span class="role-title">${esc(e.credential)}</span> <span class="role-dates">• ${esc(e.dates)}</span></div>
+					<div class="job-title-column job-color">${titleLine(e.credential, e.dates)}</div>
 					${e.bullets.length ? `<div class="job-description-column normal-list">${bulletList(e.bullets)}</div>` : ''}
 				</div>
 			</div>`).join(''));

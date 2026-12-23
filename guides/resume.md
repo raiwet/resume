@@ -47,7 +47,9 @@ first), and change the details:
   2027, and `2027Q1-2027Q4` is the whole year.
 - A new role at an existing employer: add a new `{ title … }` block at the top
   of that job's `roles`. The timeline links its boxes to the title for you.
-- `print: false` keeps a job on the website but off the PDF.
+- `print: false` keeps a job on the website but off the PDF. It works on one
+  bullet or phrase too: `{ text: "Ran the pump", print: false }`. Don't use it
+  on the first phrase of a group, since that one has the capital letter.
 
 ## Page 2 sections
 
@@ -155,11 +157,12 @@ bullets are the lighter one.
 
 ## If the PDF ever runs to 3 pages
 
-The layout is tested to fit 2 pages. Page 1 is nearly full: a few more lines
-there push SSR to page 2, and the end onto a third page. As the resume grows,
+The layout is tested to fit 2 pages. Page 1 has room for
+about six more lines; past that, SSR moves to page 2 and the end can spill
+onto a third page. As the resume grows,
 in order of preference:
 
 1. Set `print: false` on an older job in `resume.js`.
-2. Shorten some bullet points.
+2. Set `print: false` on some bullets or phrases, or shorten them.
 3. Make the print text slightly smaller: in `assets/css/main.css`,
    section 12 (Printing), change `font-size: 8.4pt` to `8.2pt`.
