@@ -1,6 +1,18 @@
 # Cleanup notes: raiwet.ca/resume
 
 
+## December 23, 2026: wording and certificates
+- Reworded the whole resume to be plainer and shorter. Finished work is in
+  past tense; ongoing work is in present tense.
+- Core logging from 2018 to 2021 and the MX Deposit conversion are now under
+  Junior Geologist (SSR), where they belong.
+- The drilling rig jobs are now on the PDF too.
+- Added H2S Alive and Geoscientist-in-Training (APEGS). Hid Transportation of
+  Dangerous Goods until it's renewed.
+- "Programming Languages" is now "Web & Programming", with room for more
+  languages and databases. Removed PHP.
+- School averages are off the page, kept as `//` notes in `resume.js`.
+
 ## December 17, 2026: colours, spacing and page fitting
 - Icons, bullets and the Download button are now the lighter logo colour,
   on the website and the PDF. Job titles stay the darker one on the website.

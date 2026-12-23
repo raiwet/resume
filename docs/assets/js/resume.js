@@ -55,14 +55,14 @@ const jobs = [
 				when: ["2026Q2-2026Q4"],
 				bullets: [
 					[
-						"Coordinate, plan logistics and execute two reconnaissance till sampling programs in western and central Saskatchewan",
-						"present results of till sampling programs at the 2026 Saskatchewan Geological Exchange conference",
+						"Planned and ran two reconnaissance till sampling programs in western and central Saskatchewan",
+						"presented the results at the 2026 Saskatchewan Geoscience Exchange",
 					],
 					[
-						"Administering the Targeted Mineral Exploration Incentive",
-						"review application and verification data to ensure work and expenditures are applicable and accurate",
-						"provide program updates, statistics and forecasting to upper management",
-						"work with the Ministry of Finance and submitters to ensure business and payment information is updated and correct to reduce delays in grant payments",
+						"Administer the Targeted Mineral Exploration Incentive (TMEI)",
+						"check that the work and expenses submitted are eligible and accurate",
+						"give senior management program updates, statistics and forecasts",
+						"work with applicants and the Ministry of Finance to keep business and payment details current so grants aren't held up",
 					],
 				],
 			},
@@ -71,11 +71,11 @@ const jobs = [
 				when: ["2025Q2-2026Q1"],
 				bullets: [
 					[
-						"Contribute to inter-ministerial land use planning initiatives",
-						"provide Saskatchewan Geological Survey responses to Treaty Land Entitlement",
-						"contributed extended abstract and presentation to mineral potential assessment workshop hosted by the British Columbia Geological Survey",
+						"Contributed to land use planning with other ministries",
+						"prepared the Survey's responses on Treaty Land Entitlement",
+						"wrote an extended abstract and presented at a mineral potential assessment workshop hosted by the British Columbia Geological Survey",
 					],
-					"Administer the Targeted Mineral Exploration Incentive",
+					"Administered the TMEI",
 				],
 			},
 			{
@@ -83,11 +83,11 @@ const jobs = [
 				when: ["2024Q2-2025Q1"],
 				bullets: [
 					[
-						"Review regulatory mineral assessment reports submitted by industry and work with submitters to correct deficiencies",
-						"provide prompt and detailed responses to inquiries from industry and the public",
-						"developed multiple tools that dramatically reduce review time by hours to days per report, depending on the report's complexity",
+						"Reviewed mineral assessment reports submitted by industry and worked with submitters to fix deficiencies",
+						"answered questions from industry and the public",
+						"built several tools that cut review time by hours or even days per report, depending on its complexity",
 					],
-					"Administer the Targeted Mineral Exploration Incentive",
+					"Administered the TMEI",
 				],
 			},
 		],
@@ -103,16 +103,14 @@ const jobs = [
 				when: ["Ax 2023Q2-2024Q1"],
 				bullets: [
 					[
-						"Write logistics reports for two phases of the 2023 drill program",
-						"create, maintain, and update the Leapfrog project and QGIS database",
-						"review and compile geochemical data for client",
-						"perform geochemical analysis on 2023 geochemistry sampling",
-						"read, review, and summarize historical assessment reporting",
+						"Wrote logistics reports for two phases of the 2023 drill program",
+						"built and maintained the Leapfrog project and QGIS database",
+						"reviewed and compiled geochemical data for the client",
+						"analyzed results from the 2023 geochemical sampling",
+						"reviewed and summarized historical assessment reports",
 					],
 					[
-						"Core logging from January 2018 to December 2021 and from May 2023 to February 2024",
-						"duties include core-teching, logging, sampling, writing hole summaries and daily reports, tracking drill holes, marking and surveying collars, lining up drills, preparing sample consignments",
-						"exporting and formatting the 2018 Microsoft Access drilling databases into a new standard format used in MX Deposit",
+						"Logged core from May 2023 to February 2024, with the same field duties listed under Junior Geologist",
 					],
 				],
 			},
@@ -121,18 +119,18 @@ const jobs = [
 				when: ["SS 2016Q3", "SS 2017Q2-2017Q3", "SS 2018Q1-2021Q2", "Ax 2021Q3", "Te 2021Q4"],
 				bullets: [
 					[
-						"Hiking and navigating difficult terrain, often in unfavourable weather conditions",
-						"prospecting",
-						"mapping and taking geological measurements",
-						"soil sampling",
-						"collecting, organizing, and preparing geochemical samples for analysis",
-						"mobilization by ATV, canoe, and boat",
+						"Logged core from January 2018 to December 2021",
+						"core-teched, sampled, wrote hole summaries and daily reports, tracked drill holes, lined up drills, marked and surveyed collars, and prepared sample shipments",
+						"converted the 2018 Microsoft Access drilling databases to a new standard format for MX Deposit",
 					],
 					[
-						"Leadership roles and opportunities include supervising the 2019 Lizard Lake camp summer program with over a dozen summer students",
-						"supervising co-workers and drilling contractors",
-						"providing orientation and instructing various courses to new employees and contractors",
-						"co-writing, revising, editing, and formatting the 2020 Fisher Closure Report and 2021 Fisher Camp Emergency Response Plan",
+						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",
+						"travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather",
+					],
+					[
+						"Supervised more than a dozen summer students at the 2019 Lizard Lake camp, as well as co-workers and drilling contractors",
+						"gave orientations and taught courses to new employees and contractors",
+						"co-wrote and edited the 2020 Fisher Closure Report and 2021 Fisher Camp Emergency Response Plan",
 					],
 				],
 			},
@@ -148,8 +146,8 @@ const jobs = [
 				title: "Labourer",
 				when: ["Su 2009Q2-2009Q3", "Pr 2015Q2-2015Q3", "Pr 2016Q2-2017Q2", "Pr 2023Q2"],
 				bullets: [
-					"Assisting the contractor with completing projects within budget and on schedule",
-					"Notable projects include building a house in Stoughton, SK, a 74' × 50' shop in Wolseley, SK, and replacing siding and windows on a home in Lampman, SK",
+					"Helped the contractor finish projects on time and on budget",
+					"Projects included building a house in Stoughton, SK and a 74' × 50' shop in Wolseley, SK, and replacing the siding and windows on a home in Lampman, SK",
 				],
 			},
 		],
@@ -165,14 +163,13 @@ const jobs = [
 				when: ["2022Q4-2023Q1"],
 				bullets: [
 					[
-						"Responsible for logging drill core from sonic rig as part of 2023 Winter Drill Program",
-						"prepare core for lab analysis",
-						"follow a system to minimize quality control issues",
-						"time management is a necessity, as drilling sonic core takes less time than logging it and preparing it for shipment to the lab",
+						"Logged sonic drill core for the 2023 winter drill program and prepared it for lab analysis",
+						"followed a set system to keep quality control issues to a minimum",
+						"kept up with a sonic rig, which drills core faster than it can be logged and prepared for shipping",
 					],
 					[
-						"Discuss any problems that arise with senior geologists, support staff, and site seniors, and ensure they are rectified in a timely, safe, and appropriate manner",
-						"ensure rotary rigs begin and complete coring within the correct interval depths, so as not to trespass into deeper formations",
+						"Made sure rotary rigs started and finished coring at the right depths and didn't drill into deeper formations",
+						"worked with senior geologists, site supervisors and support staff to fix problems quickly and safely",
 					],
 				],
 			},
@@ -189,12 +186,12 @@ const jobs = [
 				when: ["2022Q1-2022Q3"],
 				bullets: [
 					[
-						"Field work included EM surveys, soil sampling, assisting in Phase II drilling, vegetation monitoring, and performing detailed site analyses",
-						"office tasks included writing well abandonment reports, spill reports, Phase II reports, Phase III reports and reclamation reports, and communicating with stakeholders",
+						"Field work included EM surveys, soil sampling, vegetation monitoring, detailed site assessments, and helping with Phase II drilling",
+						"office work included writing well abandonment, spill, Phase II, Phase III and reclamation reports, and communicating with stakeholders",
 					],
 					[
-						"Primary environmental consultant for pipeline spill with work completed between May–August 2022",
-						"responsible for collecting and preparing samples for analysis, engaging with stakeholders, arranging and organizing equipment and operators, and writing the associated spill report",
+						"Primary environmental consultant for a pipeline spill from May to August 2022",
+						"collected and prepared samples, worked with stakeholders, arranged equipment and operators, and wrote the spill report",
 					],
 				],
 			},
@@ -203,14 +200,14 @@ const jobs = [
 	{
 		id: "drilling",
 		industry: "oil-gas",
-		print: false,
+		print: true,
 		companies: ["[Ad]vance Drilling Ltd.", "[Al]liance Drilling Ltd.", "[St]ampede Drilling Inc."],
 		roles: [
 			{
 				title: "Floorhand",
 				when: ["Ad 2007Q2-2009Q1", "Ad 2009Q3-2009Q4", "Ad 2010Q2-2010Q3", "Ad 2011Q2", "Ad 2012Q2-2012Q3", "Ad 2013Q2-2013Q3", "Al 2014Q2-2014Q3", "St 2017Q3-2017Q4", "Al 2018Q1"],
 				bullets: [
-					"Responsible for housekeeping and many of the physically demanding tasks involved in the process of drilling a well",
+					"Did much of the physical work of drilling a well, and kept the rig clean and organized",
 				],
 			},
 			{
@@ -218,9 +215,9 @@ const jobs = [
 				when: ["Ad 2011Q3-2011Q4"],
 				bullets: [
 					[
-						"Assisting crew members with routine tasks",
-						"operating a front-end loader",
-						"performing equipment maintenance",
+						"Helped the crew with routine tasks",
+						"ran a front-end loader",
+						"maintained equipment",
 					],
 				],
 			},
@@ -230,13 +227,13 @@ const jobs = [
 		id: "food-service",
 		industry: "service",
 		print: false,
-		companies: ["Save-on-[Fo]ods Ltd.", "Stoughton Meat Market & [Fa]mily Foods Ltd."],
+		companies: ["Save-On-[Fo]ods Ltd.", "Stoughton Meat Market & [Fa]mily Foods Ltd."],
 		roles: [
 			{
 				title: "Deli Clerk",
 				when: ["Fo 2016Q1-2016Q2"],
 				bullets: [
-					"Transferable skills include customer interaction, organization, and inventory management",
+					"Served customers, managed inventory, and kept the deli organized",
 				],
 			},
 			{
@@ -244,8 +241,8 @@ const jobs = [
 				when: ["Fa 2002Q2-2006Q3"],
 				bullets: [
 					[
-						"Held part-time position throughout high school",
-						"responsibilities include customer interaction, housekeeping, assisting meat cutters, and working the register",
+						"Worked part-time throughout high school",
+						"ran the register, helped customers and the meat cutters, and cleaned",
 					],
 				],
 			},
@@ -261,8 +258,8 @@ const jobs = [
 				title: "Driver",
 				when: ["2006Q4-2007Q1"],
 				bullets: [
-					"Primary responsibilities included driving a tandem wireline truck to location, assembling wireline tools, and managing the wireline spool",
-					"on-call for significant periods of time, with limited allowable response times, and often on location over long periods up to or greater than 12 hours",
+					"Drove a tandem wireline truck to location, assembled wireline tools, and managed the wireline spool",
+					"On call for long stretches with short response times, and often on location for 12 hours or more",
 				],
 			},
 		],
@@ -272,12 +269,12 @@ const jobs = [
 const education = [
 	{
 		school: "University of Regina",
-		credential: "B.Sc in Geology",
+		credential: "B.Sc. in Geology",
 		years: "2010–2016",
 		print: true,
 		bullets: [
-			"Graduated with an average of 72.4% in Major in June 2016",
-			"Favourite classes include GEOL 429 Glacial & Periglacial Geology, GEOL 472 Petroleum Geology, PSCI 390AH Globalization States & Nations, PHIL 150 Critical Thinking, and GEOL 452 Global Tectonics & Earth History",
+			"Graduated in June 2016",  // for my records: 72.4% average in major
+			"Favourite classes: Glacial & Periglacial Geology, Petroleum Geology, Global Tectonics & Earth History, Globalization States & Nations, and Critical Thinking",
 		],
 	},
 	{
@@ -286,7 +283,7 @@ const education = [
 		years: "2006",
 		print: false,
 		bullets: [
-			"Graduated from Stoughton Central School in June 2006 with a 76.5% average",
+			"Graduated in June 2006",  // for my records: 76.5% average
 		],
 	},
 ];
@@ -317,13 +314,13 @@ const sections = [
 		icon: "puzzle-piece",
 		style: "bullets",
 		items: [
-			"Working with various tools and power tools",
+			"Working with hand and power tools",
 			"Operating heavy equipment, such as front-end loaders",
-			"Responsible, pragmatic, organized, efficient, and well-prepared",
-			"Beyond proficient in Linux, macOS, and Windows operating systems",
-			"Navigating with compasses and GPS devices",
-			"Working with difficult people",
-			"Using critical thinking to make decisions and solve problems",
+			"Practical, organized and well prepared",
+			"Very comfortable with Linux, macOS and Windows",
+			"Navigating by compass and GPS",
+			"Working well with all kinds of people, including difficult ones",
+			"Thinking problems through before making a decision",
 		],
 	},
 	{
@@ -332,9 +329,9 @@ const sections = [
 		icon: "hand",
 		style: "bullets",
 		items: [
-			"Member of the Occupational Health and Safety Committee for SSR Mining Inc. from March 2019 to June 2021",
-			"Assisted in audio and lighting responsibilities for a three-week run of a local town play in the fall of 2016",
-			"Member of the Stoughton Volunteer Fire Department from June 2016 to January 2020",
+			"Occupational Health and Safety Committee member at SSR Mining Inc., March 2019 to June 2021",
+			"Helped run sound and lighting for a local play's three-week run, fall 2016",
+			"Stoughton Volunteer Fire Department member, June 2016 to January 2020",
 		],
 	},
 	{
@@ -343,9 +340,9 @@ const sections = [
 		icon: "heart",
 		style: "bullets",
 		items: [
-			"Music is an integral part of my life, and is something that I am sincerely passionate about. Whether that be my ever growing music collection, attending live events, or picking away at my guitars or banjo, I try to incorporate music into my life as often as possible.",
-			"I am deeply interested in our world. I enjoy reading about new technology trends, scientific discoveries, politics and current affairs. I am also an active user of podcasts and audiobooks",
-			"I maintain the belief that education does not end in the classroom. Personal growth is a major priority for me. I try to spend a considerable portion of my spare time using online resources, such as Brilliant, Udemy, Coursera, Duolingo, etc., developing and learning new skills, such as writing, programming, computer science, new languages, etc.",
+			"Music is a big part of my life, whether I'm adding to my ever-growing collection, going to live shows, or picking away at my guitars or banjo.",
+			"I'm curious about the world. I like reading about technology, science, politics and current affairs, and I listen to a lot of podcasts and audiobooks.",
+			"I don't think education ends in the classroom. I spend a lot of my spare time learning new things, like writing, programming and languages, through sites such as Brilliant, Udemy, Coursera and Duolingo.",
 		],
 	},
 	{
@@ -356,6 +353,7 @@ const sections = [
 		items: [
 			"Common Safety Orientation",
 			"Defensive Driving",
+			"Geoscientist-in-Training (APEGS)",
 			// { text: "Ground Disturbance for Supervisors and Workers", note: "Expired: 2025-01-25" },
 			"Helicopter Safety Rescue Awareness",
 			"Hoist and Rigging Safety",
@@ -365,7 +363,7 @@ const sections = [
 			"Pleasure Craft Operator",
 			"Snowmobile Safety",
 			"Supervisor Training",
-			"Transportation of Dangerous Goods",
+			// "Transportation of Dangerous Goods",  // probably expired; turn back on once renewed
 			"WHMIS",
 			{ text: "Wilderness First Aid and CPR", note: "Expires: 2029-05-25" },
 		],
@@ -379,7 +377,7 @@ const sections = [
 			"Adobe Photoshop",
 			"Affinity Designer",
 			"Affinity Photo",
-			"ESRI ArcGIS Pro",
+			"Esri ArcGIS Pro",
 			"GarageBand",
 			"Seequent Leapfrog Geo",
 			"Microsoft Excel",
@@ -394,13 +392,12 @@ const sections = [
 	},
 	{
 		column: "right",
-		title: "Programming Languages",
+		title: "Web & Programming",
 		icon: "computer-classic",
 		style: "inline",
 		items: [
 			"CSS",
 			"HTML",
-			"PHP",
 		],
 	},
 	{
@@ -414,7 +411,7 @@ const sections = [
 			"Canoeing",
 			"Guitar",
 			"Hiking",
-			"HomeLab",
+			"Homelab",
 			"Journalling",
 			"Kayaking",
 			"Photography",
@@ -428,7 +425,7 @@ const sections = [
 		title: "References",
 		icon: "thumbs-up",
 		style: "text",
-		printNote: "Please visit https://raiwet.ca/resume to view my complete employment history and download example university reports, posters, presentations, etc.",
+		printNote: "Please visit https://raiwet.ca/resume for my full employment history and samples of my university reports, posters and presentations.",
 		items: [
 			"References are available upon request.",
 		],
@@ -475,7 +472,7 @@ const selectedWorks = [
 		file: "assets/pdf/selected-works/reports/geol-496.pdf",
 		type: "Report",
 		course: "GEOL 496: Field Techniques II",
-		summary: `A relatively small section (~5.7-1 × 10 km2) of the Amisk Group located southeast of Creighton, Saskatchewan was analyzed and later mapped over a period of three days in September, 2015. In total twenty-eight stations were examined for lithological, structural, metamorphic and economic geological data. As a result, six supracrustal units and two intrusive units were interpreted with many stations showing relationships between structural faulting and shearing. Potential economically valuable minerals may be associated with rhyolitic volcanics and volcaniclastics located in the west of the study area.`,
+		summary: `A relatively small section (~5.7 × 10⁻¹ km²) of the Amisk Group located southeast of Creighton, Saskatchewan was analyzed and later mapped over a period of three days in September, 2015. In total twenty-eight stations were examined for lithological, structural, metamorphic and economic geological data. As a result, six supracrustal units and two intrusive units were interpreted with many stations showing relationships between structural faulting and shearing. Potential economically valuable minerals may be associated with rhyolitic volcanics and volcaniclastics located in the west of the study area.`,
 	},
 	{
 		year: "2015",
