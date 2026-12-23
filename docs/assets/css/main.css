@@ -512,10 +512,11 @@ sup {
 	font-weight: 400;
 }
 
-/* The bullet before the dates: same colour and space as between companies */
+/* The bullet before the dates: same space as between companies, in black
+   (the text colour, so it's light on a dark background) */
 .role-dot {
 	margin: 0 0.75em;
-	color: var(--resume-bullet);
+	color: var(--text);
 }
 
 /* Clicking a timeline box jumps to that job title, landing just below the
@@ -944,6 +945,23 @@ a.footer {
 	.job-item {
 		break-inside: avoid;
 		margin-bottom: 5pt;
+	}
+
+	/* A company name, its job title and the experience under it always stay
+	   on the same page. (Block, because some browsers, like Safari, can
+	   ignore these rules inside flex layouts.) */
+	.history .job-row {
+		display: block;
+		break-inside: avoid;
+	}
+
+	.company-row, .history .job-title-column {
+		break-after: avoid;
+	}
+
+	.history .job-description-column {
+		display: block;
+		break-before: avoid;
 	}
 
 	.company-row {

@@ -158,7 +158,7 @@ bullets are the lighter one.
 ## If the PDF ever runs to 3 pages
 
 The layout is tested to fit 2 pages. Page 1 has room for
-about six more lines; past that, SSR moves to page 2 and the end can spill
+about two more lines; past that, SSR moves to page 2 and the end can spill
 onto a third page. As the resume grows,
 in order of preference:
 

@@ -111,12 +111,12 @@ const jobs = [
 				bullets: [
 					[
 						"Logged and sampled core, tracked drill holes, lined up drills, surveyed collars, and wrote hole summaries and daily reports",
-						{ text: "wrote logistics reports for two phases of the 2023 drill program", print: false },
+						"wrote logistics reports for two phases of the 2023 drill program",
 					],
 					[
 						"Built and maintained the Leapfrog project and QGIS database",
 						"compiled, reviewed and analyzed geochemical data",
-						{ text: "reviewed and summarized historical assessment reports", print: false },
+						"reviewed and summarized historical assessment reports",
 					],
 				],
 			},
@@ -223,11 +223,11 @@ const jobs = [
 				bullets: [
 					[
 						"Core-teched, logged and sampled core, tracked drill holes, lined up drills, marked and surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
-						{ text: "converted the 2018 Access drilling databases to a new format for MX Deposit", print: false },
+						"converted the 2018 Access drilling databases to a new format for MX Deposit",
 					],
 					[
 						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",
-						{ text: "travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather", print: false },
+						"travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather",
 					],
 					[
 						"Supervised more than a dozen summer students at the 2019 Lizard Lake camp, as well as co-workers and drilling contractors",
@@ -241,7 +241,7 @@ const jobs = [
 				dates: "Jun 2017 – Sep 2017, Sep 2016 – Oct 2016",
 				when: ["2016Q3", "2017Q2-2017Q3"],
 				bullets: [
-					{ text: "Worked on the summer 2017 and fall 2016 exploration programs", print: false },
+					"Worked on the summer 2017 and fall 2016 exploration programs",
 				],
 			},
 		],
