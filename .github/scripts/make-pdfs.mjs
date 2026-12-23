@@ -23,6 +23,8 @@ const browser = await chromium.launch();
 const page = await browser.newPage({ colorScheme: 'light' });
 const pdfOptions = { format: 'Letter', printBackground: true, preferCSSPageSize: true };
 const pageCount = pdf => (pdf.toString('latin1').match(/\/Type\s*\/Page(?![s\w])/g) || []).length;
+const maxPages = 2;
+const smallest = 0.9;  // never shrink below 90%, so it stays readable
 let problems = 0;
 
 for (const scheme of schemes) {
@@ -33,15 +35,20 @@ for (const scheme of schemes) {
 		['400', '500', '600', '700', 'italic 400'].map(w => document.fonts.load(`${w} 10pt Inter`))
 	).then(() => document.fonts.ready));
 
-	const pdf = await page.pdf(pdfOptions);
+	// If it doesn't fit on 2 pages, shrink everything a little until it does
+	let pdf, scale = 1;
+	for (; ; scale -= 0.02) {
+		pdf = await page.pdf({ ...pdfOptions, scale });
+		if (pageCount(pdf) <= maxPages || scale < smallest + 0.01) break;
+	}
 	const file = join(outDir, `michael-raiwet-resume-${scheme}.pdf`);
 	writeFileSync(file, pdf);
 
 	const pages = pageCount(pdf);
-	console.log(`${scheme}: ${pages} pages`);
-	if (pages !== 2) {
+	console.log(`${scheme}: ${pages} pages at ${Math.round(scale * 100)}% size`);
+	if (pages > maxPages) {
 		problems++;
-		console.log(`::warning title=Resume PDF is ${pages} pages::The ${scheme} PDF came out at ${pages} pages instead of 2. Trim some text (see guides/resume.md).`);
+		console.log(`::warning title=Resume PDF is ${pages} pages::The ${scheme} PDF came out at ${pages} pages even at ${Math.round(scale * 100)}% size. Trim some text (see guides/resume.md).`);
 	}
 }
 

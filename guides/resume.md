@@ -157,9 +157,9 @@ bullets are the lighter one.
 
 ## If the PDF ever runs to 3 pages
 
-The layout is tested to fit 2 pages. Page 1 is full:
-add a line there and SSR moves to page 2 and the end can spill
-onto a third page. As the resume grows,
+It shouldn't: if the text doesn't fit, GitHub shrinks the page a little (down to
+90%) until it does. The run's log in the Actions tab shows the size it used.
+Below 100% means it's time to trim. As the resume grows,
 in order of preference:
 
 1. Set `print: false` on an older job in `resume.js`.

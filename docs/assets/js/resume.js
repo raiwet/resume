@@ -109,9 +109,8 @@ const jobs = [
 				dates: "May 2023 – Feb 2024",
 				when: ["2023Q2-2024Q1"],
 				bullets: [
-					"Worked on gold, uranium and alumina projects over both stints with Axiom",
 					[
-						"Logged and sampled core, tracked drill holes, lined up drills, surveyed collars, and wrote hole summaries and daily reports",
+						"Logged and sampled core on uranium and alumina-scandium-vanadium projects, tracked drill holes, lined up drills, surveyed collars, and wrote hole summaries and daily reports",
 						"wrote logistics reports for two phases of the 2023 drill program",
 					],
 					[
@@ -126,7 +125,7 @@ const jobs = [
 				dates: "Jul 2021 – Sep 2021",
 				when: ["2021Q3"],
 				bullets: [
-					"Logged and sampled core, prepared sample shipments for geochemical analysis, and wrote hole summaries and daily reports",
+					"Logged and sampled core for gold exploration, prepared sample shipments for analysis, and wrote hole summaries and daily reports",
 				],
 			},
 		],
@@ -166,7 +165,7 @@ const jobs = [
 					],
 					[
 						"Made sure rotary rigs started and finished coring at the right depths and didn't drill into deeper formations",
-						"worked with senior geologists, site supervisors and support staff to fix problems quickly and safely",
+						{ text: "worked with senior geologists, site supervisors and support staff to fix problems quickly and safely", print: false },
 					],
 				],
 			},
@@ -189,7 +188,7 @@ const jobs = [
 					],
 					[
 						"Primary environmental consultant for a pipeline spill from May to August 2022",
-						"collected and prepared samples, worked with stakeholders, arranged equipment and operators, and wrote the spill report",
+						{ text: "collected and prepared samples, worked with stakeholders, arranged equipment and operators, and wrote the spill report", print: false },
 					],
 				],
 			},

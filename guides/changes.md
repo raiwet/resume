@@ -7,9 +7,10 @@
 - Axiom, Terra and SSR each have their own heading instead of sharing one.
 - On paper, a company, its job title and its experience are never split
   between pages.
+- The PDF shrinks slightly rather than ever running to 3 pages.
 - Education looks the same as the jobs.
 - Job titles and dates match LinkedIn.
-- Any bullet or phrase can be left off the PDF with `print: false`; five are.
+- Any bullet or phrase can be left off the PDF with `print: false`; seven are.
 - The bullet before the dates is black, spaced like the ones between company
   names. The dates are the same colour as the line under a Selected Works title.
 - Removed the code that drew the timeline on the PDF.
