@@ -17,7 +17,8 @@
 //   roles      one block per position, newest first. Hovering a title on the
 //              website highlights that role's boxes on the timeline.
 //     title    the job title
-//     when     the quarters worked: "2024Q2" or a range "2024Q2-2025Q1".
+//     dates    what people read beside the title: "May 2023 – Feb 2024"
+//     when     the timeline boxes, as the quarters worked: "2024Q2" or a range "2024Q2-2025Q1".
 //              Q1 = Jan–Mar, Q2 = Apr–Jun, Q3 = Jul–Sep, Q4 = Oct–Dec.
 //              Add a list for gaps: ["2017Q2-2017Q3", "2018Q1-2021Q2"].
 //              With more than one company, start with its letters:
@@ -52,6 +53,7 @@ const jobs = [
 		roles: [
 			{
 				title: "Precambrian Research Geologist",
+				dates: "Apr 2026 – Present",
 				when: ["2026Q2-2026Q4"],
 				bullets: [
 					[
@@ -68,70 +70,60 @@ const jobs = [
 			},
 			{
 				title: "Resource Evaluation Geologist",
+				dates: "Mar 2025 – Mar 2026",
 				when: ["2025Q2-2026Q1"],
 				bullets: [
 					[
 						"Contributed to land use planning with other ministries",
 						"prepared the Survey's responses on Treaty Land Entitlement",
 						"wrote an extended abstract and presented at a mineral potential assessment workshop hosted by the British Columbia Geological Survey",
+						"administered the TMEI",
 					],
-					"Administered the TMEI",
 				],
 			},
 			{
 				title: "Assessment Geologist",
-				when: ["2024Q2-2025Q1"],
+				dates: "Mar 2024 – Feb 2025",
+				when: ["2024Q1-2025Q1"],
 				bullets: [
 					[
 						"Reviewed mineral assessment reports submitted by industry and worked with submitters to fix deficiencies",
 						"answered questions from industry and the public",
 						"built several tools that cut review time by hours or even days per report, depending on its complexity",
+						"administered the TMEI",
 					],
-					"Administered the TMEI",
 				],
 			},
 		],
 	},
 	{
-		id: "axiom-terra-ssr",
+		id: "axiom",
 		industry: "mining",
 		print: true,
-		companies: ["[Ax]iom Group Ltd.", "[Te]rra Modelling Services Inc.", "[SS]R Mining Inc."],
+		companies: ["[Ax]iom Group Ltd."],
 		roles: [
 			{
 				title: "Intermediate Geologist",
-				when: ["Ax 2023Q2-2024Q1"],
+				dates: "May 2023 – Feb 2024",
+				when: ["2023Q2-2024Q1"],
 				bullets: [
 					[
-						"Wrote logistics reports for two phases of the 2023 drill program",
-						"built and maintained the Leapfrog project and QGIS database",
-						"reviewed and compiled geochemical data for the client",
-						"analyzed results from the 2023 geochemical sampling",
-						"reviewed and summarized historical assessment reports",
+						"Logged and sampled core, tracked drill holes, lined up drills, surveyed collars, and wrote hole summaries and daily reports",
+						"wrote logistics reports for two phases of the 2023 drill program",
 					],
 					[
-						"Logged core from May 2023 to February 2024, with the same field duties listed under Junior Geologist",
+						"Built and maintained the Leapfrog project and QGIS database",
+						"compiled, reviewed and analyzed geochemical data",
+						"reviewed and summarized historical assessment reports",
 					],
 				],
 			},
 			{
-				title: "Junior Geologist",
-				when: ["SS 2016Q3", "SS 2017Q2-2017Q3", "SS 2018Q1-2021Q2", "Ax 2021Q3", "Te 2021Q4"],
+				title: "Intermediate Geologist",
+				dates: "Jul 2021 – Sep 2021",
+				when: ["2021Q3"],
 				bullets: [
-					[
-						"Logged core from January 2018 to December 2021",
-						"core-teched, sampled, wrote hole summaries and daily reports, tracked drill holes, lined up drills, marked and surveyed collars, and prepared sample shipments",
-						"converted the 2018 Microsoft Access drilling databases to a new standard format for MX Deposit",
-					],
-					[
-						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",
-						"travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather",
-					],
-					[
-						"Supervised more than a dozen summer students at the 2019 Lizard Lake camp, as well as co-workers and drilling contractors",
-						"gave orientations and taught courses to new employees and contractors",
-						"co-wrote and edited the 2020 Fisher Closure Report and 2021 Fisher Camp Emergency Response Plan",
-					],
+					"Logged and sampled core, and wrote hole summaries and daily reports",
 				],
 			},
 		],
@@ -160,6 +152,7 @@ const jobs = [
 		roles: [
 			{
 				title: "Geologist",
+				dates: "Nov 2022 – Mar 2023",
 				when: ["2022Q4-2023Q1"],
 				bullets: [
 					[
@@ -183,15 +176,61 @@ const jobs = [
 		roles: [
 			{
 				title: "Project Technologist",
+				dates: "Jan 2022 – Sep 2022",
 				when: ["2022Q1-2022Q3"],
 				bullets: [
 					[
 						"Field work included EM surveys, soil sampling, vegetation monitoring, detailed site assessments, and helping with Phase II drilling",
-						"office work included writing well abandonment, spill, Phase II, Phase III and reclamation reports, and communicating with stakeholders",
+						"office work included well abandonment, spill, Phase II, Phase III and reclamation reports, and keeping stakeholders informed",
 					],
 					[
 						"Primary environmental consultant for a pipeline spill from May to August 2022",
 						"collected and prepared samples, worked with stakeholders, arranged equipment and operators, and wrote the spill report",
+					],
+				],
+			},
+		],
+	},
+	{
+		id: "terra",
+		industry: "mining",
+		print: true,
+		companies: ["[Te]rra Modelling Services Inc."],
+		roles: [
+			{
+				title: "Intermediate Geologist",
+				dates: "Sep 2021 – Dec 2021",
+				when: ["2021Q4"],
+				bullets: [
+					"Logged and sampled core, and wrote hole summaries and daily reports",
+				],
+			},
+		],
+	},
+	{
+		id: "ssr",
+		industry: "mining",
+		print: true,
+		companies: ["[SS]R Mining Inc."],
+		roles: [
+			{
+				title: "Junior to Intermediate Geologist",
+				dates: "Jan 2018 – Jun 2021",
+				when: ["2016Q3", "2017Q2-2017Q3", "2018Q1-2021Q2"],
+				bullets: [
+					"Started with shorter stints in fall 2016 and summer 2017",
+					[
+						"Core-teched, logged and sampled core, tracked drill holes, lined up drills, marked and surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
+						"converted the 2018 Microsoft Access drilling databases to a new standard format for MX Deposit",
+					],
+					[
+						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",
+						"travelled by foot, ATV, canoe and boat over rough terrain, often in poor weather",
+					],
+					[
+						"Supervised more than a dozen summer students at the 2019 Lizard Lake camp, as well as co-workers and drilling contractors",
+						"gave orientations and taught courses to new employees and contractors",
+						"co-wrote and edited the 2020 Fisher Closure Report and 2021 Fisher Camp Emergency Response Plan",
 					],
 				],
 			},
@@ -205,13 +244,15 @@ const jobs = [
 		roles: [
 			{
 				title: "Floorhand",
-				when: ["Ad 2007Q2-2009Q1", "Ad 2009Q3-2009Q4", "Ad 2010Q2-2010Q3", "Ad 2011Q2", "Ad 2012Q2-2012Q3", "Ad 2013Q2-2013Q3", "Al 2014Q2-2014Q3", "St 2017Q3-2017Q4", "Al 2018Q1"],
+				dates: "Seasonal, 2007 – 2018",
+				when: ["Ad 2007Q2-2009Q1", "Ad 2009Q3-2009Q4", "Ad 2010Q2-2010Q3", "Ad 2011Q2", "Ad 2012Q2-2012Q3", "Ad 2013Q2-2013Q3", "Al 2014Q2-2014Q3", "Al 2017Q3", "St 2017Q4", "Al 2018Q1"],
 				bullets: [
 					"Did much of the physical work of drilling a well, and kept the rig clean and organized",
 				],
 			},
 			{
 				title: "Motorhand",
+				dates: "Jun 2011 – Dec 2011",
 				when: ["Ad 2011Q3-2011Q4"],
 				bullets: [
 					[
@@ -559,7 +600,7 @@ const selectedWorks = [
 				: `<div class="company-row"><div class="hover-area">${highlight(job.companies[0])}</div></div>`;
 			const roles = job.roles.map((role, i) => `
 				<div class="job-row" id="${job.id}-${i + 1}">
-					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}"><span class="role-title">${esc(role.title)}</span></div>
+					<div class="job-title-column job-color${i % 2 ? ' role-alt' : ''}" data-role="${job.id}-${i + 1}"><span class="role-title">${esc(role.title)}</span>${role.dates ? ` <span class="role-dates">• ${esc(role.dates)}</span>` : ''}</div>
 					<div class="job-description-column normal-list">${bulletList(role.bullets)}</div>
 				</div>`).join('');
 			return `<div class="job-item${job.print ? '' : ' no-print'}" id="${job.id}">${names}${roles}</div>`;

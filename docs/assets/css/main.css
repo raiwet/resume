@@ -512,6 +512,17 @@ sup {
 	width: 100%;
 }
 
+/* Dates follow the job title on the same line, so they stay together when
+   the PDF's text is copied or read by a job site */
+#job-history .job-title-column {
+	display: block;
+}
+
+.role-dates {
+	color: var(--text);
+	font-weight: 400;
+}
+
 /* Clicking a timeline box jumps to that job title, landing just below the
    pinned timeline and company name */
 #job-history .job-row {
@@ -1013,8 +1024,9 @@ a.footer {
 		font-size: 9.2pt;
 	}
 
+	/* No timeline on paper, so its two letters aren't picked out */
 	.job-hover-accent-color {
-		color: var(--brand);
+		color: inherit;
 	}
 
 	#job-history .job-title-column {
