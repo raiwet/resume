@@ -109,6 +109,7 @@ const jobs = [
 				dates: "May 2023 – Feb 2024",
 				when: ["2023Q2-2024Q1"],
 				bullets: [
+					"Worked on gold, uranium and alumina projects over both stints with Axiom",
 					[
 						"Logged and sampled core, tracked drill holes, lined up drills, surveyed collars, and wrote hole summaries and daily reports",
 						"wrote logistics reports for two phases of the 2023 drill program",
@@ -205,7 +206,7 @@ const jobs = [
 				dates: "Sep 2021 – Dec 2021",
 				when: ["2021Q4"],
 				bullets: [
-					"Logged and sampled core, prepared sample shipments for geochemical analysis, and wrote hole summaries and daily reports",
+					"Logged and sampled core for nickel exploration, prepared sample shipments for analysis, and wrote hole summaries and daily reports",
 				],
 			},
 		],
@@ -222,8 +223,8 @@ const jobs = [
 				when: ["2018Q1-2021Q2"],
 				bullets: [
 					[
-						"Core-teched, logged and sampled core, tracked drill holes, lined up drills, marked and surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
-						"converted the 2018 Access drilling databases to a new format for MX Deposit",
+						"Core-teched, logged and sampled core for gold exploration, tracked drill holes, lined up drills, surveyed collars, prepared sample shipments, and wrote hole summaries and daily reports",
+						"converted the 2018 Access drilling databases for use in MX Deposit",
 					],
 					[
 						"Prospected, mapped, took geological measurements, and collected and prepared soil and other geochemical samples",
@@ -241,7 +242,7 @@ const jobs = [
 				dates: "Jun 2017 – Sep 2017, Sep 2016 – Oct 2016",
 				when: ["2016Q3", "2017Q2-2017Q3"],
 				bullets: [
-					"Worked on the summer 2017 and fall 2016 exploration programs",
+					"Worked on the summer 2017 and fall 2016 gold exploration programs",
 				],
 			},
 		],
