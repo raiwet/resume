@@ -359,7 +359,7 @@ const sections = [
 			// { text: "Ground Disturbance for Supervisors and Workers", note: "Expired: 2025-01-25" },
 			"Helicopter Safety Rescue Awareness",
 			"Hoist and Rigging Safety",
-			// { text: "H2S Alive", note: "Expired: 2025-09-22" },  // Turn back on once renewed
+			{ text: "H2S Alive", note: "Expires: 2029-12-16" },
 			"Leapfrog Advanced",
 			"Leapfrog Fundamentals",
 			"Pleasure Craft Operator",

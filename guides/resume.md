@@ -60,7 +60,7 @@ Each box on page 2 is one block in the `sections` list in
         items: [
             "Common Safety Orientation",
             { text: "Wilderness First Aid and CPR", note: "Expires: 2029-05-25" },
-            // "H2S Alive",       // hidden: turn back on once renewed
+            // "Ground Disturbance",  // hidden: turn back on once renewed
         ],
     },
 
