@@ -29,20 +29,19 @@
 // Text in "quotes" can contain any characters except a plain " (use ” instead).
 // Every entry ends with a comma.
 
-// Timeline rows, top to bottom. print: false hides a row on the PDF.
+// Timeline rows, top to bottom. (The timeline is on the website only; the
+// PDF has the dates beside each job title.)
 const industries = [
 	{ id: 'construction',  name: 'Construction' },
 	{ id: 'environmental', name: 'Environmental' },
 	{ id: 'government',    name: 'Government' },
 	{ id: 'mining',        name: 'Mining' },
 	{ id: 'oil-gas',       name: 'Oil & Gas' },
-	{ id: 'service',       name: 'Service', print: false },
+	{ id: 'service',       name: 'Service' },
 ];
 
-// Timeline years: the website shows every year from firstYear to now;
-// the PDF shows only the most recent printYears.
+// The timeline shows every year from firstYear to now.
 const firstYear = 2002;
-const printYears = 10;
 
 const jobs = [
 	{
@@ -311,21 +310,18 @@ const education = [
 	{
 		school: "University of Regina",
 		credential: "B.Sc. in Geology",
-		years: "2010–2016",
+		dates: "Jan 2010 – Jun 2016",  // June 2016 convocation; 72.4% average in major
 		print: true,
 		bullets: [
-			"Graduated in June 2016",  // for my records: 72.4% average in major
 			"Favourite classes: Glacial & Periglacial Geology, Petroleum Geology, Global Tectonics & Earth History, Globalization States & Nations, and Critical Thinking",
 		],
 	},
 	{
 		school: "Stoughton Central School",
 		credential: "High School Diploma",
-		years: "2006",
+		dates: "Jun 2006",  // 76.5% average
 		print: false,
-		bullets: [
-			"Graduated in June 2006",  // for my records: 76.5% average
-		],
+		bullets: [],
 	},
 ];
 
@@ -614,11 +610,8 @@ const selectedWorks = [
 			<div class="job-item${e.print ? '' : ' no-print'}">
 				<div class="company-row">${esc(e.school)}</div>
 				<div class="job-row">
-					<div class="college-row">
-						<div class="college-subrow job-color">${esc(e.credential)}</div>
-						<div class="college-subrow">${esc(e.years)}</div>
-					</div>
-					<div class="job-description-column normal-list">${bulletList(e.bullets)}</div>
+					<div class="job-title-column job-color"><span class="role-title">${esc(e.credential)}</span> <span class="role-dates">• ${esc(e.dates)}</span></div>
+					${e.bullets.length ? `<div class="job-description-column normal-list">${bulletList(e.bullets)}</div>` : ''}
 				</div>
 			</div>`).join(''));
 	}
@@ -684,19 +677,14 @@ const selectedWorks = [
 		});
 	}
 
-	const printFrom = lastYear - printYears + 1;
-	// On the PDF, leave out a row that's switched off (print: false) or that
-	// has no work in the printed years
-	const printRow = row => row.print !== false && Object.keys(filled).some(key =>
-		key.startsWith(row.id) && Number(key.slice(row.id.length)) >= printFrom * 4);
 	headings.innerHTML = '<div class="timeline-headings-item"></div>' + industries.map(row =>
-		`<div class="timeline-headings-item${printRow(row) ? '' : ' no-print'}">${esc(row.name)}</div>`).join('');
+		`<div class="timeline-headings-item">${esc(row.name)}</div>`).join('');
 
 	let html = '';
 	for (let year = firstYear; year <= lastYear; year++) {
-		html += `<div class="div-table-year-group${year < printFrom ? ' no-print' : ''}"><div><div class="div-table-row row-year">${year}</div></div>`;
+		html += `<div class="div-table-year-group"><div><div class="div-table-row row-year">${year}</div></div>`;
 		for (const row of industries) {
-			html += `<div class="div-table-row row-cell${printRow(row) ? '' : ' no-print'}">`;
+			html += `<div class="div-table-row row-cell">`;
 			for (let q = 0; q < 4; q++) html += filled[row.id + (year * 4 + q)] || '<div></div>';
 			html += '</div>';
 		}

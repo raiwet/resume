@@ -464,18 +464,6 @@ sup {
 	cursor: default;
 }
 
-.college-row {
-	display: flex;
-	flex-direction: column;
-	padding: 0 0 0.4rem 0;
-}
-
-.college-subrow {
-	display: flex;
-	width: 100%;
-	min-width: 140px;
-}
-
 .job-row {
 	display: flex;
 	justify-content: space-between;
@@ -497,24 +485,24 @@ sup {
 }
 
 /* Job titles sit on their own line above the description */
-#job-history .job-row {
+.history .job-row {
 	flex-direction: column;
 }
 
-#job-history .job-title-column {
+.history .job-title-column {
 	width: auto;
 	min-width: 0;
 	padding: 0.1rem 0 0.4rem;
 	font-weight: 600;
 }
 
-#job-history .job-description-column {
+.history .job-description-column {
 	width: 100%;
 }
 
 /* Dates follow the job title on the same line, so they stay together when
    the PDF's text is copied or read by a job site */
-#job-history .job-title-column {
+.history .job-title-column {
 	display: block;
 }
 
@@ -526,7 +514,7 @@ sup {
 
 /* Clicking a timeline box jumps to that job title, landing just below the
    pinned timeline and company name */
-#job-history .job-row {
+.history .job-row {
 	scroll-margin-top: calc(var(--sticky-h, 0px) + var(--company-h, 0px) + 0.25rem);
 }
 
@@ -942,74 +930,6 @@ a.footer {
 		padding: 3pt 0;
 	}
 
-	/* Timeline: recent years, full width, colours kept */
-	.timeline-table {
-		margin-bottom: 8pt;
-	}
-
-	.timeline-table::after {
-		display: none;
-	}
-
-	.div-table-year-group:last-child .row-year,
-	.div-table-year-group:last-child .row-cell > :last-child {
-		border-right-color: var(--table-line);
-	}
-
-	.timeline-headings {
-		width: 66pt;
-		padding-bottom: 0;
-	}
-
-	.timeline-headings-item {
-		height: 13pt;
-		padding-left: 4pt;
-		font-size: 5.6pt;
-	}
-
-	.div-table-container {
-		width: calc(100% - 66pt);
-		overflow: visible;
-		font-size: 5.4pt;
-	}
-
-	.div-table-2 {
-		flex: 1;
-	}
-
-	.div-table-year-group {
-		flex: 1 1 0;
-		width: auto;
-	}
-
-	.div-table-row {
-		height: 13pt;
-	}
-
-	/* On paper, roles at the same employer alternate between the lighter logo
-	   colour (the usual one) and the darker one, in both the timeline boxes
-	   and the job titles, so they can be told apart without hovering */
-	.table-job {
-		background: var(--brand-soft);
-	}
-
-	.table-job.role-alt {
-		background: var(--brand);
-	}
-
-	#job-history .job-title-column {
-		color: var(--brand-soft-text);
-	}
-
-	#job-history .job-title-column.role-alt {
-		color: var(--brand);
-	}
-
-	/* Hairline grid lines */
-	.timeline-headings-item, .div-table-row, .row-year, .row-cell div, .row-cell a {
-		border-width: 0.15px;
-	}
-
 	/* Job history (block layout so pages can break between jobs) */
 	.history {
 		display: block;
@@ -1030,7 +950,7 @@ a.footer {
 		color: inherit;
 	}
 
-	#job-history .job-title-column {
+	.history .job-title-column {
 		padding: 1pt 0 2.5pt;
 	}
 
@@ -1044,7 +964,7 @@ a.footer {
 		width: 87%;
 	}
 
-	#job-history .job-description-column {
+	.history .job-description-column {
 		width: 100%;
 	}
 

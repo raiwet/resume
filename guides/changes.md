@@ -1,6 +1,13 @@
 # Cleanup notes: raiwet.ca/resume
 
 
+## December 23, 2026: dates, and a PDF without the timeline
+- Dates (with months) are beside every main job title, on the website and the
+  PDF. The timeline is now on the website only.
+- Axiom, Terra and SSR each have their own heading instead of sharing one.
+- Education looks the same as the jobs.
+- Removed the code that drew the timeline on the PDF.
+
 ## December 23, 2026: wording and certificates
 - Reworded the whole resume to be plainer and shorter. Finished work is in
   past tense; ongoing work is in present tense.

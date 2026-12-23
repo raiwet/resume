@@ -9,7 +9,7 @@ so there's only one thing to keep up to date.
 |---|---|
 | Jobs (timeline + job descriptions) | `assets/js/resume.js`, the `jobs` list |
 | Education | `assets/js/resume.js`, the `education` list |
-| Timeline rows, first year, years shown on the PDF | top of `assets/js/resume.js` |
+| Timeline rows and first year | top of `assets/js/resume.js` |
 | Page 2: skills, volunteering, interests, certificates, software, languages, hobbies, references | `assets/js/resume.js`, the `sections` list |
 | Selected Works (website only) | `assets/js/resume.js`, the `selectedWorks` list |
 | Contact details in the header | `index.html`, near the top |
@@ -29,6 +29,7 @@ first), and change the details:
         roles: [
             {
                 title: "Senior Geologist",
+                dates: "Jan 2027 – Dec 2027",
                 when: ["2027Q1-2027Q4"],
                 bullets: [
                     "One bullet point",
@@ -41,6 +42,7 @@ first), and change the details:
         ],
     },
 
+- `dates` is what people read beside the job title, on the website and the PDF.
 - `when` sets where the boxes appear on the timeline. `2027Q1` is Jan–Mar
   2027, and `2027Q1-2027Q4` is the whole year.
 - A new role at an existing employer: add a new `{ title … }` block at the top
@@ -129,8 +131,8 @@ What's on the PDF:
 
 - It's laid out for **Letter** paper and prints on white in the light version
   of the scheme.
-- The timeline shows the most recent 10 years, and only the industry rows
-  with work in those years (the Service row is always left out).
+- The timeline is left out. The dates are beside each job title instead, so
+  people and job sites that autofill from a PDF can read them.
 - Old jobs marked `print: false`, Instagram, the Selected Works and the
   Download button are left out. LinkedIn and GitHub print as their addresses.
 - Edge, Chrome and Firefox leave off their date/URL header and page-number
@@ -142,24 +144,22 @@ What's on the PDF:
 
 ## How the PDF fits its pages
 
-Page 1 starts with the timeline and Employment History. When the jobs don't
+Page 1 starts with Employment History. When the jobs don't
 all fit on page 1, the rest continue on page 2, followed by Education and the
 other sections. A job is never split between pages.
 
 ## Colours on the PDF
 
-Job titles and the timeline boxes take turns: the lighter logo colour for a
-company's first role, the darker one for the next, and so on. Icons and
-bullets are the lighter logo colour; the note at the end is the darker one.
+Job titles and the note at the end are the darker logo colour. Icons and
+bullets are the lighter one.
 
 ## If the PDF ever runs to 3 pages
 
-The layout is tested to fit 2 pages with room to spare. As the resume grows,
+The layout is tested to fit 2 pages. Page 1 is nearly full: a few more lines
+there push SSR to page 2, and the end onto a third page. As the resume grows,
 in order of preference:
 
 1. Set `print: false` on an older job in `resume.js`.
 2. Shorten some bullet points.
-3. Show fewer years on the PDF timeline: lower `printYears` at the top of
-   `resume.js`.
-4. Make the print text slightly smaller: in `assets/css/main.css`,
+3. Make the print text slightly smaller: in `assets/css/main.css`,
    section 12 (Printing), change `font-size: 8.4pt` to `8.2pt`.
